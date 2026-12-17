@@ -1,3 +1,88 @@
+瑪奇 Mobile 外觀圖鑑更新記錄｜2026-12-17（台服 12/16，韓服 12/17；補 12/03、12/09）
+基準 main：470367e338a49a8ebfb9345e8938aa68242b8d63
+
+【韓服新增卡片（9）】
+lucky-45 幸運箱｜래피드 슬로프 → 疾速滑坡（暫譯）｜2026-12-17 至 2027-01-14T05:59:00+09:00
+  頂級時裝票券 1 張／次；史詩四件：護目鏡毛帽、滑雪服、手套及靴子；50／100 抽分別有菁英／本系列精選包獎勵。
+  官方公告：https://mabinogimobile.nexon.com/News/Notice/3605154
+  實體圖：image/lucky-45.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/28f66b3d-8529-4bae-9991-ea5c8f8e1510/2%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%82%B4%EB%B6%80%EC%9D%B4%EB%AF%B8%EC%A7%80900x750.png
+lucky-46 幸運箱｜클레멘트 이베르 → 和煦寒冬（暫譯）｜2026-12-17 至 2027-01-14T05:59:00+09:00
+  頂級時裝票券 1 張／次；史詩四件：帽、男女連帽外套、半指手套及靴子；50／100 抽有額外獎勵。
+  官方公告：https://mabinogimobile.nexon.com/News/Notice/3605154
+  實體圖：image/lucky-46.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/340ebf15-667b-493b-be88-b5d28c1a1e74/3%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%82%B4%EB%B6%80%EC%9D%B4%EB%AF%B8%EC%A7%80900x750.png
+pass-15 冒險家通行證｜클라우드 플라이트 → 雲端飛行（暫譯）｜2026-12-17 至 2027-02-04T05:59:00+09:00
+  頂級通行證70階：第5階護目鏡，第25階收藏包（帽、男女套裝、手套、靴子）。；第25階領取後可另購同款收藏包：2027/02/04 05:59 KST前1,000 M Cash，其後2,000 M Cash至2027/03/04 05:59 KST；不重複建立同外觀卡片。
+  官方公告：https://mabinogimobile.nexon.com/News/Notice/3605150
+  實體圖：image/pass-15.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/1e4f3fd4-a567-426b-9cb8-4a5c4f9ff0dc/6%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%82%B4%EB%B6%80%EC%9D%B4%EB%AF%B8%EC%A7%80900x750.png
+package-13 全套套組｜이스칼드 레아스 → 伊斯卡爾德・雷亞斯（暫譯）｜2026-12-17 至 2027-03-25T05:59:00+09:00
+  限期全套套組；包含時裝武器選擇盒、收藏包、稱號、戰士熊坐騎選擇箱、星光稜鏡與套組點數；交易所可交易整包一次，個別內容物不可交易。
+  官方公告：https://mabinogimobile.nexon.com/News/Notice/3605156
+  實體圖：image/package-13.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/d29865f9-3a00-45d3-b536-d4d7da6535a9/7%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%82%B4%EB%B6%80%EC%9D%B4%EB%AF%B8%EC%A7%80900x750.png
+legend-8 傳說時裝｜아스트로캣 → 星際貓（暫譯）｜2026-12-17 至 2027-03-25T05:59:00+09:00
+  史詩時裝合成；集滿四件解鎖長袍專屬任務與跳躍落地動作。長袍亦可至2027/04/15 05:59 KST於商城點數商店取得。；第8代4件效果：攻擊力+450、防禦力+450、最終傷害+3%；3件所有能力值+220；單件部位防禦+10%、耐久消耗-40%、魅力+4000。
+  官方公告：https://mabinogimobile.nexon.com/News/Notice/3605158
+  實體圖：image/legend-8.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/b8fd2f70-339e-4d41-9385-c07c6ee0eabe/%EC%95%84%EC%8A%A4%ED%8A%B8%EB%A1%9C%EC%BA%A3%EC%A0%84%EC%84%A4%ED%8C%A8%EC%85%98%EC%9E%A5%EB%B9%84.png；長袍 image/legend-8-robe.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/6ffa6276-a00c-4e31-bcf7-5d0056d05974/%EC%95%84%EC%8A%A4%ED%8A%B8%EB%A1%9C%EC%BA%A3%EC%A0%84%EC%84%A4%EB%A1%9C%EB%B8%8C.png
+pet-25 寵物｜펭귄 → 企鵝系列（暫譯）｜2026-12-17 至 2027-02-11T05:59:00+09:00
+  頂級寵物票券1張／次，50/100/150及200抽額外提籃獎勵。；皇家企鵝的朋友（稱號）配戴：力量+50、幸運+50；持有：攻擊+20、防禦+20、連段強化+130。非固定同行能力。；四稀有度固有技能名稱、效果、升階技能與固定同行能力未有可核實公開數據：資料缺失。
+  官方公告：https://mabinogimobile.nexon.com/News/Notice/3605153
+  實體圖：image/pet-25.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/34287164-90d9-4dc9-8453-3a8ef224f566/10%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%82%B4%EB%B6%80%EC%9D%B4%EB%AF%B8%EC%A7%80900x750.png
+pet-26 寵物｜눈꽃 축제 아기 곰 → 雪花慶典小熊（暫譯）｜2026-12-17 至 2027-01-14T05:59:00+09:00
+  期間限定特殊套組4,900 M Cash，每角色限購1次；附頂級寵物票券20、寵物票券20、未加工黃金原石30。；固有技能、升階技能、固定同行能力：資料缺失（未有可核實資料）。
+  官方公告：https://mabinogimobile.nexon.com/News/Notice/3605152
+  實體圖：image/pet-26.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/218e82ec-b0dd-4e19-b1b6-852238f6dbbc/12%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%82%B4%EB%B6%80%EC%9D%B4%EB%AF%B8%EC%A7%80900x7501.png
+abyss-4 深淵副本時裝｜움브라 벨벳 → 暗影絲絨（暫譯）｜2026-12-21（2026-12-17公告，12/21韓國06:00/台灣05:00開放） 
+  12/21韓國時間06:00（台灣05:00）開放倫達深淵三個新區域（해저에 버려진 신전、환영의 닻、진홍의 요람）；入門至困難難度反覆通關特殊戰利品可機率取得單部位或時裝選擇箱（可交易一次）。
+  官方公告：https://mabinogimobile.nexon.com/News/Update/3605161
+  實體圖：image/abyss-4.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/1aeae105-bbd8-4ccd-b82d-dad55ccfc3cf/%EB%A3%AC%EB%8B%A4%EC%96%B4%EB%B9%84%EC%8A%A4%ED%8C%A8%EC%85%98%EC%9E%A5%EB%B9%84%EC%9B%80%EB%B8%8C%EB%9D%BC%EB%B2%A8%EB%B2%B3.png
+raid-6 團隊副本時裝｜솔 모나크 헤드피스 → 太陽君主頭飾（暫譯）｜2026-12-21（2026-12-17公告，12/21韓國06:00/台灣05:00開放） 
+  12/21韓國時間06:00（台灣05:00）開放克拉泰亞；困難難度特殊戰利品可機率取得頭飾（不可交易）或頭飾時裝箱（可交易一次）。
+  官方公告：https://mabinogimobile.nexon.com/News/Update/3605161
+  實體圖：image/raid-6-side.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/4ba39190-bf21-4d12-8fea-822ebc9c2690/%EC%86%94%EB%AA%A8%EB%82%98%ED%81%AC%ED%97%A4%EB%93%9C%ED%94%BC%EC%8A%A4%EC%B8%A1%EB%A9%B4.png；正面 image/raid-6.png；來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261216/01b534a2-fc42-4eed-81e7-1e96095fd537/%EC%86%94%EB%AA%A8%EB%82%98%ED%81%AC%ED%97%A4%EB%93%9C%ED%94%BC%EC%8A%A4%EC%A0%95%EB%A9%B4.png
+
+【韓服復刻（沿用舊卡）】
+lucky-1 피어나는 봄빛 2026-12-03～2027-01-14T05:59:00+09:00；僅盛放春光／春之祭典復刻，非同卡的星之誓約；頂級時裝票券1張。；https://mabinogimobile.nexon.com/News/Notice/3592476
+lucky-4 봄 운동회 2026-12-03～2027-01-14T05:59:00+09:00；春季運動會復刻，史詩內容與原版相同；頂級時裝票券1張。；https://mabinogimobile.nexon.com/News/Notice/3592476
+pet-7 햄스터 2026-12-17～2027-02-11T05:59:00+09:00；倉鼠幸運箱韓服復刻（提籃與企鵝池內容有差異）；原有稀有度與技能資料保留。；https://mabinogimobile.nexon.com/News/Notice/3605153
+
+【台服正式譯名及狀態】
+pass-6 패스시커 → 尋路者；2026-12-16～2027-01-13T05:59:00+08:00；台服12/16 冒險家通行證：1,980 M幣、70階；第5階神秘鑰匙耳環，第25階尋路者收藏包。；https://forum.nexon.com/mabinogimobiletw/7125?threadId=3605141
+lucky-18 겨울의 오솔길 → 冬日小徑；2026-12-16～2027-01-13T05:59:00+08:00；頂級時裝票券1張／次；50／100次額外精選包。；https://forum.nexon.com/mabinogimobiletw/7125?threadId=3605139
+lucky-19 빙해의 숨결 → 冰海氣息；2026-12-16～2027-01-13T05:59:00+08:00；頂級時裝票券1張／次；50／100次額外精選包。；https://forum.nexon.com/mabinogimobiletw/7125?threadId=3605139
+lucky-38 루센트 오스 → 璀璨誓言；2026-12-16～2027-01-13T05:59:00+08:00；頂級時裝票券1張／次；50／100次額外精選包。台韓官方預覽已目視比對同款。；https://forum.nexon.com/mabinogimobiletw/7125?threadId=3605139
+pet-9 레서판다 → 小熊貓系列；2026-12-16～2027-01-13T05:59:00+08:00；頂級寵物票券1張；50/100/150次寵物幸運提籃、200次寵物夥伴提籃。；紅色小熊貓的朋友（稱號）：配戴智力+50／意志+50；持有攻擊力+20／防禦力+20／傷害減少+130；非固定同行能力。；https://forum.nexon.com/mabinogimobiletw/7125?threadId=3605139
+pet-11 스노우맨 라쿤 → 雪人浣熊；2026-12-09～2026-12-30T05:59:00+08:00；台服冬季慶典特殊套組；4,900 M幣、每角色1次，含頂級寵物票券20、寵物票券20、未加工黃金原石30及寵物染色劑1。；https://forum.nexon.com/mabinogimobiletw/7125?threadId=3594956
+action-04 虔誠動作箱：補 11/25～12/16 正式名稱及三項動作（下定決心、祈求、祈禱），已停止販售。https://erinn.tw/notices/3586203
+action-07 冬日假期的動作！寶箱：12/16～2027/01/13 05:59，2,000 德卡、每伺服器一次；我就是禮物、噴雪罐、堆雪人。沿用已收錄韓服官方動作預覽。https://erinn.tw/notices/3605139
+11/25舊 pass-5、lucky-12/13/22、pet-7 結束當期精選販售；保留已推出紀錄。領主騎士和神聖光輝維持1/13期限。舊寵物可能仍存在一般/當期池，狀態依主題精選公告。
+台服官方公告可讀鏡像：https://erinn.tw/notices/3605139 https://erinn.tw/notices/3605141 https://erinn.tw/notices/3594956
+
+【寵物補充】
+新企鵝四變體與小熊菁英已核對官方公告；技能名稱、固有/升階效果、固定同行能力尚無可核對數值，明確顯示「詳細數值缺失」，未套用其他寵物或稱號數值。小熊貓既有技能/同行欄位保留；同步正式變體名稱及稱號。現有倉鼠復刻，保留既有技能資料。
+韓服新物品尚未查得台服正式推出公告，保留韓文與暫譯；兩副本為已公布待開放。
+未新增單一飾品（如韓服冬季耳環幸運箱）、家具或消耗品，沿用既有分類的套裝/通行證/寵物/副本/動作範圍；未發現韓服12/17新整組動作箱。
+
+【本次新增與替換檔案（15）】
+新增 data/update-20261217.js（新卡、復刻、台服狀態、寵物缺失標記、傳說效果補充）
+替換 index.html（於 app.js 之前載入新資料）
+替換 data/actions.js（兩張既有動作箱正式名稱及狀態）
+替換 UPDATE_NOTES.txt（更新紀錄）
+新增 image/abyss-4.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/legend-8.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/legend-8-robe.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/lucky-45.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/lucky-46.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/package-13.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/pass-15.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/pet-25.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/pet-26.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/raid-6.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+新增 image/raid-6-side.png（官方原圖，等比例縮放至最長邊不超過900像素，PNG調色盤優化；非占位圖）
+（共11張 PNG；總檔案15個。）
+
+【驗證】
+新增PNG皆使用官方來源下載至本機並解碼檢查，檔案路徑一致；已核對新增ID、資料載入順序及既有卡片保留。既有動作影片仍由原部署流程產生。本次未更改工作流程及版面。
+
+【前次記錄】
 瑪奇 Mobile 外觀圖鑑更新記錄（2026-11-25 台服 Season 1）
 GitHub 基準：piaorinstudio-glitch/Mabinogi-Mobile-Fantasy-Wardrobe-Archive-vercel-ready
 基準 main tree/commit：fd03c851cf158142cad51064180853e591fa5b59

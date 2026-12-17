@@ -356,7 +356,7 @@
     "type": "action",
     "typeLabel": "動作箱",
     "number": 4,
-    "zh": "虔誠動作箱（暫譯）",
+    "zh": "虔誠動作箱",
     "ko": "경건한 액션! 상자",
     "date": "2025-09-25",
     "endDate": "2025-10-30T05:59:00+09:00",
@@ -365,15 +365,15 @@
     "notice": "https://mabinogimobile.nexon.com/News/Notice/3147454",
     "image": "image/actions/action-04/action-04-01.png",
     "lines": [
-      "立誓 다짐",
-      "懇求 간청",
+      "下定決心 다짐",
+      "祈求 간청",
       "祈禱 기도"
     ],
     "actions": [
       {
-        "zh": "立誓",
+        "zh": "下定決心",
         "ko": "다짐",
-        "translationStatus": "provisional",
+        "translationStatus": "official_tw",
         "previews": [
           {
             "path": "image/actions/action-04/action-04-01.gif",
@@ -405,9 +405,9 @@
         ]
       },
       {
-        "zh": "懇求",
+        "zh": "祈求",
         "ko": "간청",
-        "translationStatus": "provisional",
+        "translationStatus": "official_tw",
         "previews": [
           {
             "path": "image/actions/action-04/action-04-04.gif",
@@ -441,7 +441,7 @@
       {
         "zh": "祈禱",
         "ko": "기도",
-        "translationStatus": "provisional",
+        "translationStatus": "official_tw",
         "previews": [
           {
             "path": "image/actions/action-04/action-04-07.gif",
@@ -473,14 +473,14 @@
         ]
       }
     ],
-    "twReleased": null,
-    "twDate": null,
-    "twEndDate": null,
-    "twNotice": null,
-    "twPriceDeka": null,
+    "twReleased": true,
+    "twDate": "2026-11-25",
+    "twEndDate": "2026-12-16T05:59:00+08:00",
+    "twNotice": "https://forum.nexon.com/mabinogimobiletw/7125?threadId=3586203",
+    "twPriceDeka": 2000,
     "twNameNote": "",
-    "checkedDate": "2026-10-15",
-    "nameStatus": "provisional",
+    "checkedDate": "2026-12-17",
+    "nameStatus": "official_tw",
     "notes": [],
     "gifCount": 9
   },
@@ -680,7 +680,7 @@
     "type": "action",
     "typeLabel": "動作箱",
     "number": 7,
-    "zh": "冬日假期動作箱（暫譯）",
+    "zh": "冬日假期的動作！寶箱",
     "ko": "겨울 휴일의 액션! 상자",
     "date": "2025-12-18",
     "endDate": "2026-01-15T05:59:00+09:00",
@@ -689,15 +689,15 @@
     "notice": "https://mabinogimobile.nexon.com/News/Notice/3311093",
     "image": "image/actions/action-07/action-07-01.png",
     "lines": [
-      "禮物就是我 선물은나야",
-      "噴雪 눈스프레이",
+      "我就是禮物 선물은나야",
+      "噴雪罐 눈스프레이",
       "堆雪人 눈사람만들기"
     ],
     "actions": [
       {
-        "zh": "禮物就是我",
+        "zh": "我就是禮物",
         "ko": "선물은나야",
-        "translationStatus": "provisional",
+        "translationStatus": "official_tw",
         "previews": [
           {
             "path": "image/actions/action-07/action-07-01.gif",
@@ -720,9 +720,9 @@
         ]
       },
       {
-        "zh": "噴雪",
+        "zh": "噴雪罐",
         "ko": "눈스프레이",
-        "translationStatus": "provisional",
+        "translationStatus": "official_tw",
         "previews": [
           {
             "path": "image/actions/action-07/action-07-03.gif",
@@ -747,7 +747,7 @@
       {
         "zh": "堆雪人",
         "ko": "눈사람만들기",
-        "translationStatus": "provisional",
+        "translationStatus": "official_tw",
         "previews": [
           {
             "path": "image/actions/action-07/action-07-05.gif",
@@ -770,14 +770,14 @@
         ]
       }
     ],
-    "twReleased": null,
-    "twDate": null,
-    "twEndDate": null,
-    "twNotice": null,
-    "twPriceDeka": null,
-    "twNameNote": "",
-    "checkedDate": "2026-10-15",
-    "nameStatus": "provisional",
+    "twReleased": true,
+    "twDate": "2026-12-16",
+    "twEndDate": "2027-01-13T05:59:00+08:00",
+    "twNotice": "https://forum.nexon.com/mabinogimobiletw/7125?threadId=3605139",
+    "twPriceDeka": 2000,
+    "twNameNote": "商品表為「我就是禮物」，預覽標題「禮物就是我」。",
+    "checkedDate": "2026-12-17",
+    "nameStatus": "official_tw",
     "notes": [],
     "gifCount": 6
   },
