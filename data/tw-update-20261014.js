@@ -102,7 +102,7 @@
   const twEnd='2026-12-02T05:59:00+08:00';
   const now=Date.now();
   // Explicitly remove the four Crion cards (as requested), even if a previously
-  // loaded file added them. Do NOT affect other packages, notably Cozy Day.
+  // loaded file added them. Do NOT affect other independently sold packages. Cozy Day belongs to pass-14.
   const removeIds=new Set(['package-8','package-9','package-10','package-11','pet-25']);
   for(let i=data.length-1;i>=0;i--){if(removeIds.has(data[i].id))data.splice(i,1);}
 
@@ -111,16 +111,12 @@
   const items=[
     {id:'pass-14',type:'pass',typeLabel:'冒險家通行證',number:14,
       zh:'Cozy Day 冒險家通行證（暫譯）',ko:'코지데이 모험가 패스',
-      lines:['Cozy Day 冒險家通行證（暫譯）','코지데이 모험가 패스','Cozy Day 花漾耳環｜코지데이 블라썸 이어링'],
+      lines:['Cozy Day 冒險家通行證（暫譯）','코지데이 모험가 패스','Cozy Day 花漾耳環｜코지데이 블라썸 이어링','Cozy Day 收藏包｜코지데이 컬렉션 백'],
       date:'2026-10-29',endDate:'2026-12-16',year:'2026',notice:krPass,
       nameStatus:'provisional',image:'image/pass-14.png',latest:true,priceMCash:1980,
-      notes:['高級通行證70階；第5階 Cozy Day 花漾耳環。']},
-    {id:'package-12',type:'package',typeLabel:'全套套組',number:8,
-      zh:'Cozy Day 收藏包（暫譯）',ko:'코지데이 컬렉션 백',
-      lines:['Cozy Day 收藏包（暫譯）','코지데이 컬렉션 백'],
-      date:'2026-10-29',endDate:'2027-01-28',year:'2026',notice:krPass,
-      nameStatus:'provisional',image:'image/package-12.png',priceMCash:1000,
-      notes:['高級通行證第25階後可以購買；2026/12/16前優惠1000 M Cash。']},
+      aliases:['Cozy Day 收藏包','코지데이 컬렉션 백'],
+      collectionBag:{zh:'Cozy Day 收藏包（暫譯）',ko:'코지데이 컬렉션 백',rewardLevel:25,discountPriceMCash:1000,discountEndDate:'2026-12-16T23:59:00+09:00',priceMCash:2000,endDate:'2027-01-28T05:59:00+09:00',purchaseLimit:'每角色1次；須先領取第25階頂級獎勵'},
+      notes:['高級通行證70階；第5階 Cozy Day 花漾耳環，第25階 Cozy Day 收藏包（貝雷帽、男女針織服飾、臂套、鞋）。','第25階獎勵領取後可另購同款收藏包；每角色1次，2026/12/16 23:59 KST前優惠1,000 M Cash，其後2,000 M Cash至2027/01/28 05:59 KST。通行證獎勵不可交易，另購收藏包可在德卡交易所交易1次；不另列獨立全套套組。']},
     {id:'pet-23',type:'pet',typeLabel:'寵物',number:23,
       zh:'幽靈獵犬（菁英，暫譯）',ko:'유령 리트리버',kind:'限定',
       lines:['幽靈獵犬（菁英，暫譯）','유령 리트리버 (엘리트)'],

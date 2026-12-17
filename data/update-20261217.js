@@ -87,7 +87,7 @@
     "id": "package-13",
     "type": "package",
     "typeLabel": "全套套組",
-    "number": 9,
+    "number": 8,
     "zh": "伊斯卡爾德・雷亞斯（暫譯）",
     "ko": "이스칼드 레아스",
     "nameStatus": "provisional",
