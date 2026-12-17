@@ -153,7 +153,7 @@
     "year": "2026",
     "notice": "https://mabinogimobile.nexon.com/News/Notice/3605153",
     "sourceImage": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/34287164-90d9-4dc9-8453-3a8ef224f566/10%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%82%B4%EB%B6%80%EC%9D%B4%EB%AF%B8%EC%A7%80900x750.png",
-    "image": "image/pet-25.png",
+    "image": "image/pet-25-penguin.png",
     "latest": true,
     "kind": "常規",
     "endDate": "2027-02-11T05:59:00+09:00",
