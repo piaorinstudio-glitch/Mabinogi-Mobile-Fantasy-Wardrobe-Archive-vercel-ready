@@ -1,3 +1,9 @@
+【2026-12-17 傳說時裝一般／長袍版來源復核】
+已於正式網站切換一般與長袍兩模式，16 張圖均正常載入；按官方一般時裝預覽及傳說長袍預覽分類逐對下載代表圖核對，1～8 代均未發現放反。長袍版依官方羅布（로브）裝備定義，不以角色是否戴著兜帽判定；部分角色長袍預覽兜帽放下亦屬正確。此次不替換任何圖片或更動卡片資料。
+官方來源：第1代 https://mabinogimobile.nexon.com/News/Notice/2757708、https://mabinogimobile.nexon.com/News/Notice/2957837；第2代 https://mabinogimobile.nexon.com/News/Notice/2957849、https://mabinogimobile.nexon.com/News/Notice/2957837；第3代 https://mabinogimobile.nexon.com/News/Notice/3147458；第4代 https://mabinogimobile.nexon.com/News/Notice/3311099；第5代 https://mabinogimobile.nexon.com/News/Notice/3407266；第6代 https://mabinogimobile.nexon.com/News/Notice/3481579；第7代 https://mabinogimobile.nexon.com/News/Notice/3545058；第8代 https://mabinogimobile.nexon.com/News/Notice/3605158。
+Cozy Day修正前一次部署：建置及產物上傳成功，Pages第一次查不到產物；同run重跑時出現兩個同名產物，因此由本次紀錄提交觸發全新的部署run。
+替換檔案：UPDATE_NOTES.txt。
+
 【2026-12-17 分類修正：Cozy Day】
 依使用者確認，Cozy Day 收藏包（코지데이 컬렉션 백）屬冒險家頂級通行證附屬獎勵，並非獨立販售整套套組。移除重複展示的 package-12 卡片，保留原圖片檔 image/package-12.png 不刪除；於 pass-14 合併韓文、中文名稱及第25階獎勵、優惠/原價、另購期限與條件。伊斯卡爾德・雷亞斯（package-13）全套套組顯示代數第9代改為第8代，ID及圖片不變。其他記錄不變。
 官方公告：https://mabinogimobile.nexon.com/News/Notice/3571556
