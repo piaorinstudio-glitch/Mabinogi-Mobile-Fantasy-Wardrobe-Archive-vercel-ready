@@ -36,8 +36,8 @@ html.christmas-2026 .source-btn{
   font-size:13px; box-shadow:none;
 }
 .christmas-2026 .christmas-cluster{
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
-  align-items:center; min-width:0;
+  position:relative; height:clamp(160px,17.5vw,246px);
+  min-width:0;
 }
 .christmas-2026 .christmas-cluster-left{grid-area:left}
 .christmas-2026 .christmas-cluster-right{grid-area:right}
@@ -46,8 +46,25 @@ html.christmas-2026 .source-btn{
   border:1px solid #e3d0af; border-radius:7px; padding:7px 7px 13px;
   box-shadow:0 12px 27px #142e295e; text-decoration:none; min-width:0; width:100%; cursor:zoom-in; color:inherit;
 }
-.christmas-2026 .christmas-photo:nth-child(odd){transform:rotate(-3deg) translateY(-6px)}
-.christmas-2026 .christmas-photo:nth-child(even){transform:rotate(3deg) translateY(6px)}
+/* Larger landscape prints on the outside, smaller prints layered toward the title. */
+.christmas-2026 .christmas-cluster .christmas-photo{
+  position:absolute; top:50%; transform-origin:center;
+}
+.christmas-2026 .christmas-cluster-left .christmas-photo:nth-child(1){
+  left:0; width:70%; z-index:1; transform:translateY(-42%) rotate(-6deg);
+}
+.christmas-2026 .christmas-cluster-left .christmas-photo:nth-child(2){
+  right:0; width:42%; z-index:2; transform:translateY(-55%) rotate(4deg);
+}
+.christmas-2026 .christmas-cluster-right .christmas-photo:nth-child(1){
+  left:0; width:43%; z-index:2; transform:translateY(-57%) rotate(-4deg);
+}
+.christmas-2026 .christmas-cluster-right .christmas-photo:nth-child(2){
+  right:0; width:70%; z-index:1; transform:translateY(-43%) rotate(6deg);
+}
+.christmas-2026 .christmas-cluster .christmas-photo:hover,
+.christmas-2026 .christmas-cluster .christmas-photo:focus-visible{z-index:4}
+
 .christmas-2026 .christmas-photo::before{
   content:""; position:absolute; z-index:1; left:50%; top:-8px; width:68px; height:17px;
   transform:translateX(-50%) rotate(-3deg); background:#ba5b5add; border-radius:2px;
@@ -78,9 +95,18 @@ html.christmas-2026 .source-btn{
   html.christmas-2026 .hero-card{width:min(100%,430px);justify-self:center;padding:15px 10px 12px;gap:7px;order:initial}
   html.christmas-2026 .hero .title-small{font-size:clamp(20px,5vw,28px)}
   html.christmas-2026 .hero .title-main{font-size:clamp(24px,6.6vw,35px)}
-  .christmas-2026 .christmas-cluster{grid-template-columns:minmax(0,1fr);gap:13px}
-  .christmas-2026 .christmas-photo{padding:4px 4px 8px}
-  .christmas-2026 .christmas-photo:nth-child(n){transform:none}
+  .christmas-2026 .christmas-cluster{display:flex;flex-direction:column;align-items:center;height:auto;padding:4px 0}
+  .christmas-2026 .christmas-cluster .christmas-photo:nth-child(n){
+    position:relative;top:auto;left:auto;right:auto;transform:none;padding:4px 4px 8px;
+  }
+  .christmas-2026 .christmas-cluster-left .christmas-photo:nth-child(1),
+  .christmas-2026 .christmas-cluster-right .christmas-photo:nth-child(2){width:100%}
+  .christmas-2026 .christmas-cluster-left .christmas-photo:nth-child(2),
+  .christmas-2026 .christmas-cluster-right .christmas-photo:nth-child(1){width:76%}
+  .christmas-2026 .christmas-cluster-left .christmas-photo:nth-child(1){transform:rotate(-3deg)}
+  .christmas-2026 .christmas-cluster-left .christmas-photo:nth-child(2){margin-top:-10px;align-self:flex-end;transform:rotate(3deg)}
+  .christmas-2026 .christmas-cluster-right .christmas-photo:nth-child(1){align-self:flex-start;transform:rotate(-3deg)}
+  .christmas-2026 .christmas-cluster-right .christmas-photo:nth-child(2){margin-top:-10px;transform:rotate(3deg)}
   .christmas-2026 .christmas-photo::before{width:43px;height:11px;top:-5px}
   html.christmas-2026 .source-btn{height:32px;order:initial}
 }

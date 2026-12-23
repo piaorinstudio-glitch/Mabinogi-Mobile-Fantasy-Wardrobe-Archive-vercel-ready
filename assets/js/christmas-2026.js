@@ -40,10 +40,10 @@
         if (typeof openViewer === 'function') openViewer(button, '.christmas-photo');
       });
     };
-    photo(left, 'image/seasonal/christmas-2026-friends-crop.webp', '冬季慶典街道合照', 1000, 787);
+    photo(left, 'image/seasonal/christmas-2026-snowmen.webp', '冬季慶典雪人合照', 1920, 1080);
     photo(left, 'image/seasonal/christmas-2026-trio.webp', '聖誕三人合照', 912, 846);
     photo(right, 'image/seasonal/christmas-2026-snow-spray.webp', '聖誕噴雪合照', 858, 586);
-    photo(right, 'image/seasonal/christmas-2026-snowmen.webp', '冬季慶典雪人合照', 1920, 1080);
+    photo(right, 'image/seasonal/christmas-2026-friends.webp', '冬季慶典街道合照', 1920, 1080);
     const greeting = document.createElement('p');
     greeting.className = 'christmas-greeting';
     greeting.textContent = '✧ 聖誕快樂 · Merry Christmas ✧';
