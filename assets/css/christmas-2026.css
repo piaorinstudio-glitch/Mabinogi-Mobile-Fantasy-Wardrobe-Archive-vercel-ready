@@ -1,0 +1,81 @@
+/* Christmas 2026 — isolated visual layer, no catalog overrides. */
+html.christmas-2026 .hero {
+  position:relative; isolation:isolate;
+  padding:22px 0 20px;
+  background:
+    radial-gradient(ellipse at 13% 18%,#f9e8c640,transparent 42%),
+    radial-gradient(ellipse at 88% 20%,#b9d7c342,transparent 44%),
+    linear-gradient(115deg,#244639,#375c4c 48%,#233e35);
+  border-bottom:3px solid #c8a46b;
+}
+html.christmas-2026 .hero-grid{
+  display:grid; position:relative; z-index:2; min-height:0;
+  grid-template-columns:minmax(0,1fr) minmax(250px,.88fr) minmax(0,1fr);
+  grid-template-areas:"left title right" "left source right";
+  gap:12px 22px; align-items:center;
+  padding:9px 0 8px;
+}
+html.christmas-2026 .hero-memories{display:none!important}
+html.christmas-2026 .hero-card{
+  grid-area:title; position:relative; left:auto; top:auto; bottom:auto;
+  align-self:end; transform:none; width:100%; padding:24px 12px 19px;
+  flex-direction:column; gap:12px; background:#fffaf0;
+  border:1px solid #d3b67e; outline:1px solid #e1cba2; outline-offset:-6px;
+  color:#364a38; border-radius:18px;
+  box-shadow:0 12px 30px #102b2355;
+}
+html.christmas-2026 .hero .title-small{font-size:clamp(23px,2.35vw,35px)}
+html.christmas-2026 .hero .title-main{font-size:clamp(26px,2.75vw,43px);color:#963e40}
+.christmas-2026 .christmas-greeting{
+  margin:0; color:#795b35; font-family:Georgia,"Noto Serif TC",serif;
+  font-size:clamp(13px,1.2vw,17px); letter-spacing:.13em; font-weight:700;
+}
+html.christmas-2026 .source-btn{
+  grid-area:source; position:static; justify-self:center; align-self:start;
+  height:36px; padding:0 16px; color:#4d6554; background:#fffaf0; border-color:#d3b67e;
+  font-size:13px; box-shadow:none;
+}
+.christmas-2026 .christmas-photo{
+  display:block; position:relative; background:#fffaf0;
+  border:1px solid #e3d0af; border-radius:7px; padding:7px 7px 13px;
+  box-shadow:0 12px 27px #142e295e; text-decoration:none; min-width:0;
+}
+.christmas-2026 .christmas-photo-left{grid-area:left;transform:rotate(-2deg)}
+.christmas-2026 .christmas-photo-right{grid-area:right;transform:rotate(2deg)}
+.christmas-2026 .christmas-photo::before{
+  content:""; position:absolute; z-index:1; left:50%; top:-8px; width:68px; height:17px;
+  transform:translateX(-50%) rotate(-3deg); background:#ba5b5add; border-radius:2px;
+}
+.christmas-2026 .christmas-photo-right::before{background:#d7b56cd9;transform:translateX(-50%) rotate(3deg)}
+.christmas-2026 .christmas-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:3px}
+.christmas-2026 .christmas-photo:focus-visible{outline:3px solid #ffdf93;outline-offset:4px}
+.christmas-2026 .christmas-snow{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.christmas-2026 .christmas-snow::before,.christmas-2026 .christmas-snow::after{
+  content:""; position:absolute; inset:-180px 0 0;
+  background-image:radial-gradient(circle,#fff9 0 1.6px,transparent 2px),
+    radial-gradient(circle,#dfc185b8 0 1px,transparent 2px),
+    radial-gradient(circle,#fff7 0 2px,transparent 3px);
+  background-size:89px 93px,143px 127px,167px 151px;
+  background-position:8px 11px,42px 8px,63px 37px;
+  animation:christmas-2026-snow 18s linear infinite; opacity:.8;
+}
+.christmas-2026 .christmas-snow::after{animation-duration:29s;animation-direction:reverse;opacity:.4}
+@keyframes christmas-2026-snow{from{transform:translateY(-30px)}to{transform:translateY(123px)}}
+.christmas-2026 .toolbar-shell{border-top:1px solid #c8a46b;box-shadow:inset 0 2px 0 #fffaf0}
+@media(max-width:760px){
+  html.christmas-2026 .hero{padding:12px 0 10px}
+  html.christmas-2026 .hero-grid{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"title title" "left right" "source source";
+    gap:10px 11px;padding:0;
+  }
+  html.christmas-2026 .hero-card{width:min(100%,430px);justify-self:center;padding:15px 10px 12px;gap:7px;order:initial}
+  html.christmas-2026 .hero .title-small{font-size:clamp(20px,5vw,28px)}
+  html.christmas-2026 .hero .title-main{font-size:clamp(24px,6.6vw,35px)}
+  .christmas-2026 .christmas-photo{padding:4px 4px 8px}
+  .christmas-2026 .christmas-photo::before{width:43px;height:11px;top:-5px}
+  html.christmas-2026 .source-btn{height:32px;order:initial}
+}
+@media(prefers-reduced-motion:reduce){
+  .christmas-2026 .christmas-snow::before,.christmas-2026 .christmas-snow::after{animation:none}
+}

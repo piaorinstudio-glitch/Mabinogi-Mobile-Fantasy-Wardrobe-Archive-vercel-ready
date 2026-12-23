@@ -1,3 +1,9 @@
+【2026-12-23 聖誕限定網站主題】
+新增使用者提供的兩張 1920×1080 遊戲截圖（保留原 WebP）、暖色金邊相片、聖誕祝福、深綠與暖金色頁首及不干擾操作的雪花動畫。台灣時間 2026/12/23 00:00 至 12/26 00:00 有效；到期自動恢復，包含已開啟的頁面。若提前關閉，將 assets/js/christmas-2026.js 的 enabled 改為 false；永久移除可刪除 index.html 的兩行主題引用及主題檔案。原回憶相簿、資料、篩選及八個圖鑑分類不變。行動版保留兩張小照片；偏好減少動態者不播放雪花動畫。
+替換：index.html、UPDATE_NOTES.txt。
+新增：assets/css/christmas-2026.css、assets/js/christmas-2026.js、image/seasonal/christmas-2026-friends.webp、image/seasonal/christmas-2026-snowmen.webp。
+驗證：原圖均可解碼並核對尺寸；JS 語法及啟用時間邊界、到期移除流程通過。
+
 【2026-12-17 傳說時裝一般／長袍版來源復核】
 已於正式網站切換一般與長袍兩模式，16 張圖均正常載入；按官方一般時裝預覽及傳說長袍預覽分類逐對下載代表圖核對，1～8 代均未發現放反。長袍版依官方羅布（로브）裝備定義，不以角色是否戴著兜帽判定；部分角色長袍預覽兜帽放下亦屬正確。此次不替換任何圖片或更動卡片資料。
 官方來源：第1代 https://mabinogimobile.nexon.com/News/Notice/2757708、https://mabinogimobile.nexon.com/News/Notice/2957837；第2代 https://mabinogimobile.nexon.com/News/Notice/2957849、https://mabinogimobile.nexon.com/News/Notice/2957837；第3代 https://mabinogimobile.nexon.com/News/Notice/3147458；第4代 https://mabinogimobile.nexon.com/News/Notice/3311099；第5代 https://mabinogimobile.nexon.com/News/Notice/3407266；第6代 https://mabinogimobile.nexon.com/News/Notice/3481579；第7代 https://mabinogimobile.nexon.com/News/Notice/3545058；第8代 https://mabinogimobile.nexon.com/News/Notice/3605158。
