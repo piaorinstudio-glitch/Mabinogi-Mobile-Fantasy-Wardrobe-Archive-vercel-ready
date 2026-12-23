@@ -1,3 +1,8 @@
+【2026-12-23 聖誕相簿調整】
+使用者補充三張裁切後的照片：街道合照改用 1000×787 新圖、加入 912×846 三人合照及 858×586 噴雪合照，保留既有 1920×1080 雪人合照（共四張）。原始寬版合照保留在 repo，未刪除。照片改用原網站共用的站內圖片預覽，支援關閉、上一張／下一張、鍵盤及手機滑動，不另開分頁。節慶到期與原相簿復原時間不變。
+替換：index.html、assets/css/christmas-2026.css、assets/js/christmas-2026.js、UPDATE_NOTES.txt。
+新增：image/seasonal/christmas-2026-friends-crop.webp、image/seasonal/christmas-2026-trio.webp、image/seasonal/christmas-2026-snow-spray.webp。
+
 【2026-12-23 部署修正】
 首次聖誕版的網站建置與上傳產物成功，但 Pages API 尚未找到產物。修正 .github/workflows/deploy-pages.yml：使用 run ID 與 attempt 隔離部署產物，等待 20 秒讓產物註冊後再發布，避免重跑時同名產物衝突；不變更圖鑑內容。
 

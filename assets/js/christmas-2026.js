@@ -18,20 +18,32 @@
     const grid = hero?.querySelector('.hero-grid');
     const card = grid?.querySelector('.hero-card');
     if (!card) return;
-    const photo = (side, src, description) => {
-      const link = document.createElement('a');
-      link.className = 'christmas-photo christmas-photo-' + side;
-      link.href = src;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', description + '（在新分頁查看原圖）');
-      const img = document.createElement('img');
-      img.src = src; img.alt = description; img.width = 1920; img.height = 1080;
-      img.decoding = 'async';
-      link.append(img); grid.append(link); added.push(link);
+    const group = side => {
+      const cluster = document.createElement('div');
+      cluster.className = 'christmas-cluster christmas-cluster-' + side;
+      grid.append(cluster); added.push(cluster);
+      return cluster;
     };
-    photo('left', 'image/seasonal/christmas-2026-friends.webp', '冬季慶典街道合照');
-    photo('right', 'image/seasonal/christmas-2026-snowmen.webp', '冬季慶典雪人合照');
+    const left = group('left'), right = group('right');
+    const photo = (cluster, src, description, width, height) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'christmas-photo';
+      button.dataset.image = src;
+      button.setAttribute('aria-label', '放大查看' + description);
+      const img = document.createElement('img');
+      img.src = src; img.alt = description; img.width = width; img.height = height;
+      img.decoding = 'async';
+      button.append(img); cluster.append(button);
+      // Use the archive's existing lightbox: close, arrows, Escape and touch swipe.
+      button.addEventListener('click', () => {
+        if (typeof openViewer === 'function') openViewer(button, '.christmas-photo');
+      });
+    };
+    photo(left, 'image/seasonal/christmas-2026-friends-crop.webp', '冬季慶典街道合照', 1000, 787);
+    photo(left, 'image/seasonal/christmas-2026-trio.webp', '聖誕三人合照', 912, 846);
+    photo(right, 'image/seasonal/christmas-2026-snow-spray.webp', '聖誕噴雪合照', 858, 586);
+    photo(right, 'image/seasonal/christmas-2026-snowmen.webp', '冬季慶典雪人合照', 1920, 1080);
     const greeting = document.createElement('p');
     greeting.className = 'christmas-greeting';
     greeting.textContent = '✧ 聖誕快樂 · Merry Christmas ✧';
@@ -42,6 +54,9 @@
     root.classList.add('christmas-2026');
   }
   function unmount() {
+    if (added.length && document.querySelector('#viewer.show') &&
+        document.querySelector('#viewerImg')?.getAttribute('src')?.includes('image/seasonal/christmas-2026-') &&
+        typeof closeViewer === 'function') closeViewer();
     root.classList.remove('christmas-2026');
     added.forEach(node => node.remove()); added = [];
   }
