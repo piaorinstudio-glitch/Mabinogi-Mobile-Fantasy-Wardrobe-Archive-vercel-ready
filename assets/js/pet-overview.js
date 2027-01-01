@@ -66,7 +66,7 @@
         {grade:'基礎',name:family.base,effect:tw?.baseEffect ?? family.baseEffect},
         {grade:'S',name:family.epic,effect:tw?.epicEffect ?? family.epicEffect},
         {grade:'SS',name:family.legendEpic,effect:family.legendEpicEffect}
-      ].filter(s => v.rarity==='史詩' ? s.grade!=='基礎' : s.grade!=='SS').map(s=>({...s,key,name:M.petSkillDisplayName(key,s.grade,s.name)}));
+      ].filter(s => M.petVisibleSkillGrades(v.rarity).includes(s.grade)).map(s=>({...s,key,name:M.petSkillDisplayName(key,s.grade,s.name)}));
       return {v,stats,skills,key,date:dates.get(v) || ''};
     });
   };
@@ -111,7 +111,7 @@
   }
   function skillCell(skills) {
     const td = create('td','','pet-overview-skills');
-    if (!skills.length) { td.textContent = '—'; return td; }
+    if (!skills.length) return td;
     const groups = [];
     for (const skill of skills) {
       const parts = partsOf(skill.effect,skill.key);
@@ -248,9 +248,8 @@
     addLine('固定同行能力',(td,r)=>td.append(statsPills(r)));
     for(const grade of grades.filter(g=>pets.some(r=>r.skills.some(s=>s.grade===g)))){
       addLine(grade+' 技能',(td,r)=>{
-        const applicable=r.v.rarity==='史詩'?grade!=='基礎':grade!=='SS';
-        if(!applicable){td.append(create('span','—','pet-overview-muted'));return;}
         const skill=r.skills.find(s=>s.grade===grade);
+        if(!skill)return;
         const label=petSkillNameText(skill?.name).replace(/\s+S{1,2}$/,'');
         if(label!=='詳細數值缺失')td.append(create('strong',label,'pet-overview-skill'));
         const effect=create('div','','pet-overview-effect');

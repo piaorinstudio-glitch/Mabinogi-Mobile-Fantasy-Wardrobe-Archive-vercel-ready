@@ -146,6 +146,7 @@ function openPetDetail(button){
   const family=PET_SKILL_FAMILIES[familyKey]||{};
   const stats=PET_STATS[ko]||[];
   const levelOne=window.MABI.PET_TW_LEVEL_ONE?.[ko];
+  const visibleGrades=window.MABI.petVisibleSkillGrades(rarity);
   const nativeEpic=rarity==='史詩';
   petDetailTrigger=button;
   $('#petDetailModal .pet-detail-label').textContent='固有技能';
@@ -155,24 +156,21 @@ function openPetDetail(button){
   rarityEl.textContent=rarity;
   rarityEl.className=`rarity-badge ${rarityKey(rarity)}`;
 
-  const currentSkillName=nativeEpic?family.epic:family.base;
-  const currentSkillEffect=nativeEpic?(levelOne?.epicEffect??family.epicEffect):(levelOne?.baseEffect??family.baseEffect);
-  setPetSkillTitle($('#petSkillName'),window.MABI.petSkillDisplayName(familyKey,nativeEpic?'S':'基礎',currentSkillName),nativeEpic?'S':'基礎');
-  renderPetSkillEffect($('#petSkillEffect'),currentSkillEffect,familyKey);
-
-  const legendSkillName=nativeEpic
-    ?family.legendEpic
-    :family.epic;
-  const legendSkillEffect=nativeEpic
-    ?family.legendEpicEffect
-    :family.epicEffect;
+  // Hide the entire skill card for Rare/Advanced, and show only the
+  // base skill for Elite. Reopening any other rarity resets visibility.
+  $('#petDetailSkills').hidden=visibleGrades.length===0;
   const legendWrap=$('#petLegendSkill');
-  setPetSkillTitle($('#petLegendSkillName'),window.MABI.petSkillDisplayName(familyKey,nativeEpic?'SS':'S',legendSkillName),nativeEpic?'SS':'S');
-  renderPetSkillEffect($('#petLegendSkillEffect'),legendSkillEffect,familyKey);
-  legendWrap.hidden=false;
-
-  const lockNoteEl=$('#petLockNote');
-  if(lockNoteEl)lockNoteEl.textContent='';
+  legendWrap.hidden=visibleGrades.length<2;
+  if(visibleGrades.length){
+    const currentSkillName=nativeEpic?family.epic:family.base;
+    const currentSkillEffect=nativeEpic?(levelOne?.epicEffect??family.epicEffect):(levelOne?.baseEffect??family.baseEffect);
+    setPetSkillTitle($('#petSkillName'),window.MABI.petSkillDisplayName(familyKey,visibleGrades[0],currentSkillName),visibleGrades[0]);
+    renderPetSkillEffect($('#petSkillEffect'),currentSkillEffect,familyKey);
+  }
+  if(visibleGrades.length===2){
+    setPetSkillTitle($('#petLegendSkillName'),window.MABI.petSkillDisplayName(familyKey,visibleGrades[1],family.legendEpic),visibleGrades[1]);
+    renderPetSkillEffect($('#petLegendSkillEffect'),family.legendEpicEffect,familyKey);
+  }
 
   const statWrap=$('#petStatPills');statWrap.replaceChildren();
   stats.forEach(stat=>statWrap.appendChild(createPetStatPill(stat)));

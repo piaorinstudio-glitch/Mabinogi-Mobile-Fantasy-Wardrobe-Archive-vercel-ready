@@ -80,6 +80,8 @@
     twMaplePinkbeanCat:'不許動', twMaplePepeBear:'鬥志爆發',
     jjk_gyokuken_20261105:'破防嚎叫', jjk_nue_20261105:'疾速的振翅', ghost_retriever_20261029:'空隙突襲'
   };
+  // UI display policy only; all underlying skill grades remain in the source data.
+  M.petVisibleSkillGrades=rarity=>rarity==='史詩'?['S','SS']:rarity==='菁英'?['基礎']:[];
   M.petSkillDisplayName=(key,grade,raw)=>names[key] ? names[key]+(grade==='基礎'?'':' '+grade) : raw;
   M.petSkillPresentation=(value,key)=> {
     const normalized=alignMissing(compactEffect(value));
