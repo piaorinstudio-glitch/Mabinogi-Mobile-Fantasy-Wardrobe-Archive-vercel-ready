@@ -129,3 +129,20 @@
 .pet-overview-skill-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;margin-bottom:3px}
 .pet-overview-skill-heading .pet-overview-skill{display:inline;margin:0;overflow-wrap:anywhere}
 .pet-overview-skill-heading .pet-overview-grade{display:inline;margin:0;white-space:nowrap;flex:none}
+
+/* One compact multi-select rarity dropdown, without extending the filter bar. */
+.pet-overview-rarity-filter{position:relative;flex:0 0 auto;z-index:5}
+.pet-overview-rarity-filter summary{display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid #ddc9af;border-radius:999px;background:#fffdf8;padding:4px 9px;color:inherit;font-size:.9rem;font-weight:700;cursor:pointer;list-style:none}
+.pet-overview-rarity-filter summary::-webkit-details-marker{display:none}
+.pet-overview-rarity-filter summary::after{content:'▾';font-size:.78em}
+.pet-overview-rarity-filter[open] summary::after{content:'▴'}
+.pet-overview-rarity-options{position:absolute;right:0;top:calc(100% + 5px);min-width:138px;background:#fffdf8;border:1px solid #ddc9af;border-radius:10px;padding:6px;box-shadow:0 6px 18px #352b2825}
+.pet-overview-rarity-options label{display:flex;align-items:center;gap:7px;padding:5px 8px;cursor:pointer;white-space:nowrap}
+.pet-overview-rarity-options label:hover{background:#f1e4d1;border-radius:6px}
+.pet-overview-rarity-options input{accent-color:#8b6b4e;width:16px;height:16px;margin:0}
+.pet-overview-rarity-options small{display:block;padding:4px 8px;color:#766655;font-size:.75rem;white-space:nowrap}
+
+/* Detail modal: grade color belongs to the skill title, not a repeated chip. */
+.pet-skill-name[data-grade="基礎"]{color:#6847a5}
+.pet-skill-name[data-grade="S"]{color:#a03760}
+.pet-skill-name[data-grade="SS"]{color:#88621a}

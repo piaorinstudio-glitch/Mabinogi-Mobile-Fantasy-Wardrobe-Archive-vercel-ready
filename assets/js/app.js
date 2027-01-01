@@ -135,6 +135,14 @@ function renderPetSkillEffect(el,value){
     }
   });
 }
+function setPetSkillTitle(el,value,grade){
+  const name=petSkillNameText(value);
+  el.textContent=name==='詳細數值缺失'?grade:name;
+  el.dataset.grade=grade;
+  el.title='技能階級：'+grade;
+  el.setAttribute('aria-label',el.textContent+'（技能階級：'+grade+'）');
+  el.hidden=false;
+}
 function openPetDetail(button){
   const ko=button.dataset.petKo||'',zh=button.dataset.petZh||'',rarity=button.dataset.petRarity||'';
   const family=PET_SKILL_FAMILIES[PET_FAMILY_BY_KO[ko]]||{};
@@ -149,14 +157,9 @@ function openPetDetail(button){
   rarityEl.textContent=rarity;
   rarityEl.className=`rarity-badge ${rarityKey(rarity)}`;
 
-  const versionEl=$('#petSkillVersion');
-  versionEl.textContent=nativeEpic?'S':'基礎';
-  versionEl.className=`pet-skill-version-chip ${nativeEpic?'native':'promoted'}`;
-
   const currentSkillName=nativeEpic?family.epic:family.base;
   const currentSkillEffect=nativeEpic?(levelOne?.epicEffect??family.epicEffect):(levelOne?.baseEffect??family.baseEffect);
-  $('#petSkillName').textContent=petSkillNameText(currentSkillName);
-  $('#petSkillName').hidden=$('#petSkillName').textContent==='詳細數值缺失';
+  setPetSkillTitle($('#petSkillName'),currentSkillName,nativeEpic?'S':'基礎');
   renderPetSkillEffect($('#petSkillEffect'),currentSkillEffect);
 
   const legendSkillName=nativeEpic
@@ -166,10 +169,7 @@ function openPetDetail(button){
     ?family.legendEpicEffect
     :family.epicEffect;
   const legendWrap=$('#petLegendSkill');
-  const legendVersionEl=$('#petLegendSkillVersion');
-  if(legendVersionEl)legendVersionEl.textContent=nativeEpic?'SS':'S';
-  $('#petLegendSkillName').textContent=petSkillNameText(legendSkillName);
-  $('#petLegendSkillName').hidden=$('#petLegendSkillName').textContent==='詳細數值缺失';
+  setPetSkillTitle($('#petLegendSkillName'),legendSkillName,nativeEpic?'SS':'S');
   renderPetSkillEffect($('#petLegendSkillEffect'),legendSkillEffect);
   legendWrap.hidden=false;
 

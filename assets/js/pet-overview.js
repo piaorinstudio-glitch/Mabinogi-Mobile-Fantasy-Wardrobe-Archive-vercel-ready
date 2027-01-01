@@ -8,6 +8,9 @@
   const tags = document.getElementById('petOverviewTags');
   const grades = ['基礎','S','SS'];
   const skillToggle = document.getElementById('petOverviewShowSkills');
+  const rarityFilter = document.getElementById('petOverviewRarityFilter');
+  const raritySummary = document.getElementById('petOverviewRaritySummary');
+  const rarityInputs = ['Epic','Elite','Rare','Advanced'].map(key=>document.getElementById('petOverviewRarity'+key));
   const table = dialog?.querySelector('.pet-overview-table');
   const M = window.MABI;
   const compareBar = document.getElementById('petOverviewCompareBar');
@@ -270,9 +273,12 @@
     document.getElementById('petOverviewGradeNote').hidden = !showSkills;
     table.dataset.skillColumns = String(Number(showSkills));
     const all = rows();
+    const rarities = new Set(rarityInputs.filter(input=>input.checked).map(input=>input.value));
+    raritySummary.textContent = '稀有度：' + (rarities.size===0 || rarities.size===rarityInputs.length ? '全部' : rarities.size===1 ? [...rarities][0] : rarities.size+'種');
     const queries = [...terms,...tokenize(search.value)].map(normalize);
     const statNames = new Set(Object.keys(PET_STAT_META).map(normalize));
     const filtered = all.filter(r => {
+      if(rarities.size && rarities.size!==rarityInputs.length && !rarities.has(r.v.rarity)) return false;
       const haystack = normalize([familyName(r),M.displayName(r.v.zh),r.v.zh,r.v.ko,r.v.rarity,...r.stats,...r.skills.flatMap(s=>[s.name,s.effect,s.grade])].join(' '));
       const fixed = r.stats.map(normalize);
       return queries.every(q => statNames.has(q) ? fixed.includes(q) : haystack.includes(q));
@@ -290,7 +296,7 @@
   }
   let previousOverflow = '';
   button.addEventListener('click', () => {
-    terms = []; composing = false; search.value = ''; comparing=false; skillToggle.checked=false; renderTags(); render(); previousOverflow = document.body.style.overflow;
+    terms = []; composing = false; search.value = ''; comparing=false; skillToggle.checked=false; rarityInputs.forEach(input=>{input.checked=false;}); rarityFilter.open=false; renderTags(); render(); previousOverflow = document.body.style.overflow;
     dialog.showModal(); document.body.style.overflow = 'hidden'; scroll.scrollTop=0; search.focus();
   });
   search.addEventListener('input',inputChanged);
@@ -306,6 +312,7 @@
     }
   });
   skillToggle.addEventListener('change',render);
+  rarityInputs.forEach(input=>input.addEventListener('change',render));
   compareButton.addEventListener('click',()=>{
     if(comparing){comparing=false;render();scroll.scrollTop=listScroll;}
     else if(comparison.size>=2){listScroll=scroll.scrollTop;comparing=true;render();scroll.scrollTop=0;}
@@ -313,6 +320,6 @@
   compareClear.addEventListener('click',()=>{comparison.clear();comparing=false;render();});
 
   document.getElementById('petOverviewClose').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
+  dialog.addEventListener('click',e=>{if(!rarityFilter.contains(e.target)) rarityFilter.open=false; if(e.target===dialog) dialog.close();});
   dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;button.focus();});
 })();
