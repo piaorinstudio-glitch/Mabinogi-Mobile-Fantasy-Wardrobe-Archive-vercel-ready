@@ -23,10 +23,9 @@
       (item.variants || []).filter(v => v && typeof v === 'object' && v.ko && v.rarity).map(v => {
         const family = M.PET_SKILL_FAMILIES[M.PET_FAMILY_BY_KO[v.ko]] || {};
         const tw = M.PET_TW_LEVEL_ONE?.[v.ko];
-        const kr = M.PET_KR_LEVEL_ONE?.[v.ko];
         const nativeEpic = v.rarity === '史詩';
         const stats = M.PET_STATS[v.ko] || [];
-        return { v, stats, tw, kr, nativeEpic,
+        return { v, stats, nativeEpic,
           epicName: nativeEpic ? family.epic : family.base,
           epicEffect: nativeEpic ? (tw?.epicEffect ?? family.epicEffect) : (tw?.baseEffect ?? family.baseEffect),
           legendName: nativeEpic ? family.legendEpic : family.epic,
@@ -116,14 +115,10 @@
       const pills = create('div','','pet-stat-pills pet-overview-pills');
       if (!r.stats.length) pills.append(create('span','詳細數值缺失','pet-missing-detail'));
       for (const stat of r.stats) {
-        const val = r.tw?.stats?.[stat] ?? r.kr?.stats?.[stat];
-        // Share the original detail panel's exact in-game stat palette and pill design.
-        const pill = createPetStatPill(stat);
-        if (Number.isFinite(val)) pill.textContent += ' +' + val;
-        pills.append(pill);
+        // Match the original detail panel: fixed stat names only, using its palette.
+        pills.append(createPetStatPill(stat));
       }
       fixed.append(pills);
-      if (r.tw || r.kr) fixed.append(create('small',r.tw ? '台服 Lv.1 已核對' : '韓服 Lv.1 面板','pet-overview-ko'));
       tr.append(name,fixed);
       if (showEpic) tr.append(skillCell(r.epicName,r.epicEffect,r.nativeEpic?'原生史詩 S':'升階史詩'));
       if (showLegend) tr.append(skillCell(r.legendName,r.legendEffect,r.nativeEpic?'傳說 SS':'傳說 S'));
