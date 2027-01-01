@@ -7,7 +7,13 @@
 .pet-overview-header h2{font-size:1.3rem;margin:0}
 .pet-overview-close{font:inherit;font-size:1.5rem;width:39px;height:39px;border-radius:50%;border:1px solid #e2d2bd;background:white;color:inherit;cursor:pointer}
 .pet-overview-controls{padding:12px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.pet-overview-controls input[type=search]{min-width:0;flex:1;border:1px solid #ddc9af;border-radius:10px;background:white;color:inherit;padding:10px;font:inherit}
+.pet-overview-searchbox{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:min(100%,280px);flex:1;border:1px solid #ddc9af;border-radius:10px;background:white;padding:5px 7px}
+.pet-overview-searchbox:focus-within{outline:2px solid #bda386;outline-offset:1px}
+.pet-overview-controls input[type=search]{min-width:125px;flex:1;border:none;background:transparent;color:inherit;padding:5px;font:inherit;outline:none}
+.pet-overview-tags{display:contents}
+.pet-overview-search-tag{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:3px 6px 3px 9px;border-radius:99px;background:#f1e4d1;color:#664e39;font-size:.82rem;font-weight:750}
+.pet-overview-tag-remove{border:0;border-radius:50%;width:20px;height:20px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.pet-overview-tag-remove:hover,.pet-overview-tag-remove:focus-visible{background:#dec9ab}
 .pet-overview-controls p{font-size:.82rem;margin:0;flex-basis:100%;color:#766655}
 .pet-overview-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 22px 18px}
 .pet-overview-table{border-collapse:separate;border-spacing:0;width:100%;min-width:980px;font-size:.88rem;line-height:1.55}

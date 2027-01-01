@@ -5,11 +5,12 @@
   const search = document.getElementById('petOverviewSearch');
   const tbody = document.getElementById('petOverviewRows');
   const count = document.getElementById('petOverviewCount');
+  const tags = document.getElementById('petOverviewTags');
   const epicToggle = document.getElementById('petOverviewEpic');
   const legendToggle = document.getElementById('petOverviewLegend');
   const table = dialog?.querySelector('.pet-overview-table');
   const M = window.MABI;
-  if (!button || !dialog || !M || !epicToggle || !legendToggle || !table) return;
+  if (!button || !dialog || !M || !epicToggle || !legendToggle || !table || !tags) return;
   const create = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -48,6 +49,48 @@
     td.append(description);
     return td;
   }
+  // Split whitespace-delimited input into independent AND filters; keep the current
+  // unfinished term live, without interfering with Chinese input-method composition.
+  let terms = [];
+  let composing = false;
+  const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/爆擊/g,'暴擊');
+  const tokenize = value => String(value || '').trim().split(/\s+/u).filter(Boolean);
+  function renderTags() {
+    tags.replaceChildren(...terms.map((term,index) => {
+      const chip = create('span','','pet-overview-search-tag');
+      chip.append(create('span',term));
+      const remove = create('button','×','pet-overview-tag-remove');
+      remove.type = 'button';
+      remove.setAttribute('aria-label','移除搜尋條件：'+term);
+      remove.addEventListener('click',() => {
+        terms.splice(index,1); renderTags(); render(); search.focus();
+      });
+      chip.append(remove);
+      return chip;
+    }));
+  }
+  function addTerms(values) {
+    for (const term of values) {
+      if (!terms.some(existing => normalize(existing) === normalize(term))) terms.push(term);
+    }
+    renderTags();
+  }
+  function commitInput() {
+    addTerms(tokenize(search.value));
+    search.value = '';
+    render();
+  }
+  function inputChanged() {
+    if (composing) return;
+    const value = search.value;
+    if (/\s/u.test(value)) {
+      const pieces = value.split(/\s+/u);
+      const pending = pieces.pop() || '';
+      addTerms(pieces.filter(Boolean));
+      search.value = pending;
+    }
+    render();
+  }
   function render() {
     const showEpic = epicToggle.checked;
     const showLegend = legendToggle.checked;
@@ -55,8 +98,13 @@
     document.getElementById('petOverviewLegendHead').hidden = !showLegend;
     table.dataset.skillColumns = String(Number(showEpic) + Number(showLegend));
     const all = rows();
-    const q = search.value.trim().toLocaleLowerCase();
-    const filtered = all.filter(r => [r.v.zh,r.v.ko,r.v.rarity,...r.stats,r.epicName,r.epicEffect,r.legendName,r.legendEffect].join(' ').toLocaleLowerCase().includes(q));
+    const queries = [...terms,...tokenize(search.value)].map(normalize);
+    const statNames = new Set(Object.keys(PET_STAT_META).map(normalize));
+    const filtered = all.filter(r => {
+      const haystack = normalize([M.displayName(r.v.zh),r.v.zh,r.v.ko,r.v.rarity,...r.stats,r.epicName,r.epicEffect,r.legendName,r.legendEffect].join(' '));
+      const fixed = r.stats.map(normalize);
+      return queries.every(q => statNames.has(q) ? fixed.includes(q) : haystack.includes(q));
+    });
     count.textContent = filtered.length + ' / ' + all.length + ' 隻寵物';
     const frag = document.createDocumentFragment();
     for (const r of filtered) {
@@ -89,10 +137,21 @@
   }
   let previousOverflow = '';
   button.addEventListener('click', () => {
-    search.value = ''; render(); previousOverflow = document.body.style.overflow;
+    terms = []; composing = false; search.value = ''; renderTags(); render(); previousOverflow = document.body.style.overflow;
     dialog.showModal(); document.body.style.overflow = 'hidden'; search.focus();
   });
-  search.addEventListener('input',render);
+  search.addEventListener('input',inputChanged);
+  search.addEventListener('compositionstart',()=>{composing = true;});
+  search.addEventListener('compositionend',()=>{composing = false; inputChanged();});
+  search.addEventListener('keydown',event=>{
+    if (event.isComposing || composing || event.keyCode === 229) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      commitInput();
+    } else if (event.key === 'Backspace' && !search.value && terms.length) {
+      terms.pop(); renderTags(); render();
+    }
+  });
   epicToggle.addEventListener('change',render);
   legendToggle.addEventListener('change',render);
   document.getElementById('petOverviewClose').addEventListener('click',()=>dialog.close());
