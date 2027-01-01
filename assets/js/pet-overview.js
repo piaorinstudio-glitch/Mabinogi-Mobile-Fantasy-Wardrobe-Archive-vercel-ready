@@ -95,7 +95,7 @@
         const n=s.parts.numbers[index];
         return n.value===missingNumber ? missingNumber : n.value+n.unit;
       });
-      return literal + (values.every(v=>v===values[0]) ? values[0] : values.join('／'));
+      return literal + (values.every(v=>v===values[0]) ? values[0] : values.join('/'));
     }).join('');
   }
   function renderOverviewEffect(el,value) {
@@ -124,7 +124,7 @@
       const line = create('div','','pet-overview-skill-line');
       const heading = create('div','','pet-overview-skill-heading');
       const labels = [...new Set(group.map(s=>petSkillNameText(s.name).replace(/\s+S{1,2}$/,'')).filter(s=>s !== '詳細數值缺失'))];
-      if (labels.length) heading.append(create('strong',labels.join('／'),'pet-overview-skill'));
+      if (labels.length) heading.append(create('strong',labels.join('/'),'pet-overview-skill'));
       heading.append(create('span',group.map(s=>s.grade).join('/'),'pet-overview-grade'));
       line.append(heading);
       const description = create('div','','pet-overview-effect');

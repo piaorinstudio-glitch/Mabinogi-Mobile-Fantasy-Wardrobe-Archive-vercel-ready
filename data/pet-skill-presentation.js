@@ -89,5 +89,5 @@
     return normalized;
   };
   M.PET_SKILL_MISSING_TOKEN=missingNumber;
-  M.PET_DETAIL_SOURCES.push({title:'寵物固有技能台服用語對照',url:'https://mabi.hongkongfootprint.com/2026/09/mabi-mobile-pet.html',kind:'玩家攻略'}, {title:'原生史詩 S／SS 與其他寵物基礎／S',url:'https://peak.nexon.com/post/2760',kind:'韓服玩家攻略'});
+  M.PET_DETAIL_SOURCES.push({title:'寵物固有技能台服用語對照',url:'https://mabi.hongkongfootprint.com/2026/09/mabi-mobile-pet.html',kind:'玩家攻略'}, {title:'原生史詩 S/SS 與其他寵物基礎/S',url:'https://peak.nexon.com/post/2760',kind:'韓服玩家攻略'});
 })();
