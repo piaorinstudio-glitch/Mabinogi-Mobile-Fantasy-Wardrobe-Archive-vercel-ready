@@ -8,9 +8,9 @@ function getTwStatusChip(item){
   if(TW_RELEASED_IDS.has(item.id)) return `<span class="tw-status-chip tw-status-released" title="台服曾經推出；目前未標示為當期，更新至 ${TW_STATUS_UPDATED}">台服已推出</span>`;
   return '';
 }
-const ARCHIVE_SORT_KEY='mabi-archive-sort';
+const ARCHIVE_SORT_KEY='mabi-archive-sort-v2';
 function preferredSort(){
-  try{return localStorage.getItem(ARCHIVE_SORT_KEY)==='old'?'old':'new';}catch{return 'new';}
+  try{return localStorage.getItem(ARCHIVE_SORT_KEY)==='new'?'new':'old';}catch{return 'old';}
 }
 let state={type:'pass',sort:preferredSort(),search:'',petKind:'all',legendView:'regular',currentOnly:false};
 const $=(s,r=document)=>r.querySelector(s);
@@ -120,24 +120,21 @@ function petSkillEffectText(value){
     .join('\n');
   return hasMissing?(description?`${description}\n${marker}`:marker):description;
 }
-function renderPetSkillEffect(el,value){
-  const text=petSkillEffectText(value);
-  const marker='詳細數值缺失';
-  const parts=text.split(marker);
+function renderPetSkillEffect(el,value,key){
+  const {text,note}=window.MABI.petSkillPresentation(value,key);
   el.replaceChildren();
-  parts.forEach((part,index)=>{
-    if(part)el.appendChild(document.createTextNode(part));
-    if(index<parts.length-1){
+  for(const part of text.split(/(\uE000|詳細數值缺失)/g)){
+    if(!part)continue;
+    if(part==='\uE000'||part==='詳細數值缺失'){
       const span=document.createElement('span');
-      span.className='pet-missing-detail';
-      span.textContent=marker;
-      el.appendChild(span);
-    }
-  });
+      span.className='pet-missing-detail';span.textContent='缺';span.title='詳細數值缺失';el.appendChild(span);
+    }else el.appendChild(document.createTextNode(part));
+  }
+  el.title=note||'';
 }
 function setPetSkillTitle(el,value,grade){
   const name=petSkillNameText(value);
-  el.textContent=name==='詳細數值缺失'?grade:name;
+  el.textContent=name==='詳細數值缺失'?'缺':name.replace(/\s+S{1,2}$/,'');
   el.dataset.grade=grade;
   el.title='技能階級：'+grade;
   el.setAttribute('aria-label',el.textContent+'（技能階級：'+grade+'）');
@@ -145,7 +142,8 @@ function setPetSkillTitle(el,value,grade){
 }
 function openPetDetail(button){
   const ko=button.dataset.petKo||'',zh=button.dataset.petZh||'',rarity=button.dataset.petRarity||'';
-  const family=PET_SKILL_FAMILIES[PET_FAMILY_BY_KO[ko]]||{};
+  const familyKey=PET_FAMILY_BY_KO[ko];
+  const family=PET_SKILL_FAMILIES[familyKey]||{};
   const stats=PET_STATS[ko]||[];
   const levelOne=window.MABI.PET_TW_LEVEL_ONE?.[ko];
   const nativeEpic=rarity==='史詩';
@@ -159,8 +157,8 @@ function openPetDetail(button){
 
   const currentSkillName=nativeEpic?family.epic:family.base;
   const currentSkillEffect=nativeEpic?(levelOne?.epicEffect??family.epicEffect):(levelOne?.baseEffect??family.baseEffect);
-  setPetSkillTitle($('#petSkillName'),currentSkillName,nativeEpic?'S':'基礎');
-  renderPetSkillEffect($('#petSkillEffect'),currentSkillEffect);
+  setPetSkillTitle($('#petSkillName'),window.MABI.petSkillDisplayName(familyKey,nativeEpic?'S':'基礎',currentSkillName),nativeEpic?'S':'基礎');
+  renderPetSkillEffect($('#petSkillEffect'),currentSkillEffect,familyKey);
 
   const legendSkillName=nativeEpic
     ?family.legendEpic
@@ -169,8 +167,8 @@ function openPetDetail(button){
     ?family.legendEpicEffect
     :family.epicEffect;
   const legendWrap=$('#petLegendSkill');
-  setPetSkillTitle($('#petLegendSkillName'),legendSkillName,nativeEpic?'SS':'S');
-  renderPetSkillEffect($('#petLegendSkillEffect'),legendSkillEffect);
+  setPetSkillTitle($('#petLegendSkillName'),window.MABI.petSkillDisplayName(familyKey,nativeEpic?'SS':'S',legendSkillName),nativeEpic?'SS':'S');
+  renderPetSkillEffect($('#petLegendSkillEffect'),legendSkillEffect,familyKey);
   legendWrap.hidden=false;
 
   const lockNoteEl=$('#petLockNote');
@@ -182,7 +180,6 @@ function openPetDetail(button){
     const missing=document.createElement('span');missing.className='pet-missing-detail';missing.textContent='詳細數值缺失';statWrap.appendChild(missing);
   }
   // Research notes remain in the data/audit files, not inside the player-facing description.
-  $('#petDataNote').replaceChildren();
   const modal=$('#petDetailModal');modal.classList.add('show');modal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
   $('#petDetailClose').focus();
@@ -263,6 +260,7 @@ function renderArchiveControls(){
   $('#sort').value=state.sort;
 }
 
+function compareArchiveDates(a,b){return String(a.date||'').localeCompare(String(b.date||''))||((Number(a.number)||0)-(Number(b.number)||0));}
 function render(){
   const [zh,en]=LABELS[state.type]||LABELS.pass;
   $$('.category').forEach(b=>b.classList.toggle('active',b.dataset.type===state.type));
@@ -270,7 +268,6 @@ function render(){
   showActiveCategory();
   $('#archiveTools').style.display=''; $('#sort').style.display='';
   $('#sectionTitle').textContent=zh; $('#sectionTitle').dataset.en=en;
-  $('#sectionTipsBtn').style.display=(state.type==='legend'||state.type==='pet')?'inline-flex':'none';
   $('#petFilters').classList.toggle('show',state.type==='pet');
   $('#legendViews').classList.toggle('show',state.type==='legend');
   $$('.legend-view-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===state.legendView));
@@ -278,39 +275,14 @@ function render(){
   if(state.type==='pet' && state.petKind!=='all') rows=rows.filter(x=>kindKey(x.kind)===state.petKind);
   const currentFilter=state.currentOnly&&['pass','lucky','package','legend','pet','action'].includes(state.type);
   if(currentFilter)rows=rows.filter(isCurrentItem);
-  rows.sort((a,b)=>{
-    const anchor=(item)=>{
-      if(item.server==='TW'&&item.pairAfterId){
-        const pair=DATA.find(x=>x.id===item.pairAfterId);
-        if(pair)return {date:String(pair.date||''),number:Number(pair.number)||0,tw:1};
-      }
-      if(item.server==='TW'&&Number.isFinite(Number(item.pairOrder))){
-        return {date:String(item.date||''),number:Number(item.pairOrder),tw:1};
-      }
-      return {date:String(item.date||''),number:Number(item.number)||0,tw:0};
-    };
-    const A=anchor(a),B=anchor(b);
-    // TW entries with pairOrder are grouped by sequence number first so
-    // 韓服 #1 / 台版 #1 appear together even when their release dates differ.
-    const pairedA=a.server==='TW'&&Number.isFinite(Number(a.pairOrder));
-    const pairedB=b.server==='TW'&&Number.isFinite(Number(b.pairOrder));
-    let d;
-    if(pairedA||pairedB){
-      const aNo=pairedA?Number(a.pairOrder):(Number(a.number)||0);
-      const bNo=pairedB?Number(b.pairOrder):(Number(b.number)||0);
-      d=(aNo-bNo)||(A.tw-B.tw)||A.date.localeCompare(B.date);
-    }else{
-      d=A.date.localeCompare(B.date)||(A.number-B.number)||(A.tw-B.tw);
-    }
-    return state.sort==='old'?d:-d;
-  });
+  rows.sort((a,b)=>state.sort==='old'?compareArchiveDates(a,b):compareArchiveDates(b,a));
   $('#archiveCount').textContent=`共 ${rows.length} 筆`;
   if(!rows.length){
-    $('#feed').innerHTML=`<div class="empty">${currentFilter?'目前沒有符合搜尋條件的台服當期資料，可取消「只看台服當期」查看其他內容。':'沒有找到符合的外觀，請試試其他關鍵字或分類條件。'} <button type="button" class="archive-clear">清除篩選</button></div>`;
+    $('#feed').innerHTML=`<div class="empty">沒有符合的資料。 <button type="button" class="archive-clear">清除篩選</button></div>`;
     $('.archive-clear').onclick=()=>{
       state.search='';state.currentOnly=false;state.petKind='all';
       $('#archiveSearch').value='';
-      $('.pet-filter-btn').forEach(button=>button.classList.toggle('active',button.dataset.kind==='all'));
+      $$('.pet-filter-btn').forEach(button=>button.classList.toggle('active',button.dataset.kind==='all'));
       render();
       $('#archiveSearch').focus({preventScroll:true});
     };
@@ -322,10 +294,7 @@ function render(){
     location.hash='type=action';
     return;
   }
-  const petHint=state.type==='pet'?'<div class="lucky-order-hint">※ 「韓服 #」代表<strong>韓服推出順序</strong>，下方日期為韓服推出日期。電腦：滑鼠移到寵物圖片可查看各稀有度並點選詳細資訊；手機：點圖片放大後查看。</div>':'';
-  const luckyHint=state.type==='lucky'?'<div class="lucky-order-hint">※ 「韓服 #」代表<strong>韓服推出順序</strong>；下方日期為韓服推出日期。台服與韓服的上架組合、批次可能不同。</div>':'';
-  const dungeonHint=(state.type==='abyss'||state.type==='raid')?'<div class="lucky-order-hint">※ 卡片右下角顯示<strong>時裝掉落副本</strong>。台服已推出的副本採用<strong>台服正式名稱＋韓服名稱</strong>；台服尚未推出的副本則使用<strong>韓文名稱的中文譯名＋韓服名稱</strong>。</div>':'';
-  $('#feed').innerHTML=luckyHint+petHint+dungeonHint+rows.map(item=>{
+  $('#feed').innerHTML=rows.map(item=>{
     const kind=item.type==='pet'?`<div class="kind-chip ${kindKey(item.kind)}">${normKind(item.kind)}</div>`:'';
     const twStatus=getTwStatusChip(item);
     const tags=(kind||twStatus)?`<div class="entry-tags">${kind}${twStatus}</div>`:'';
@@ -398,43 +367,10 @@ function closeViewer(){
     viewerTrigger=null;
   }
 }
-let tipsTrigger=null;
-function getTipCardClass(title){
-  if(state.type!=='pet')return 'tip-card';
-  if(title.includes('常駐'))return 'tip-card pet-tip-regular';
-  if(title.includes('限定'))return 'tip-card pet-tip-limited';
-  if(title.includes('聯動'))return 'tip-card pet-tip-collab';
-  if(title.includes('固有技能'))return 'tip-card pet-tip-skill';
-  return 'tip-card';
-}
-function renderTips(){
-  const [zh,en]=LABELS[state.type]||LABELS.pass;
-  $('#tipsTitle').textContent=`${zh}小提示`;
-  $('#tipsTitleEn').textContent=`${en} TIPS`;
-  const items=TIPS_CONTENT[state.type]||[];
-  $('#tipsBody').innerHTML=items.map(([title,body])=>`<section class="${getTipCardClass(title)}"><h3>${title}</h3><div class="tip-body">${body}</div></section>`).join('')+
-    '<p class="tips-note">※ 本站以韓服資料整理「未來視」；實際內容、輪替與台服實裝方式仍以官方公告為準。</p>';
-}
-function openTips(){
-  tipsTrigger=document.activeElement;
-  renderTips();
-  $('#tipsModal').classList.add('show');
-  $('#tipsModal').setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
-  $('#tipsClose').focus();
-}
-function closeTips(){
-  const modal=$('#tipsModal');
-  if(!modal.classList.contains('show'))return;
-  modal.classList.remove('show');
-  modal.setAttribute('aria-hidden','true');
-  document.body.style.overflow='';
-  if(tipsTrigger&&document.contains(tipsTrigger))tipsTrigger.focus();
-}
 function renderSources(){
   const types=['pass','lucky','package','legend','pet','abyss','raid','action'];
   $('#sourcesList').innerHTML=types.map(type=>{
-    const rows=DATA.filter(item=>item.type===type&&item.notice);
+    const rows=DATA.filter(item=>item.type===type&&item.notice).sort(compareArchiveDates);
     const official=rows.length?`<section class="source-group"><h3>${LABELS[type][0]}</h3><div class="source-links">${rows.map(item=>`<a class="source-link" href="${item.notice}" target="_blank" rel="noopener noreferrer"><span>${issueText(item)}｜${archiveItemName(item)||item.ko||'官方公告'} ↗</span><span class="source-date">${item.date||''}</span></a>`).join('')}</div></section>`:'';
     return official+(type==='pet'?renderPetDetailSources():'');
   }).join('');
@@ -463,20 +399,17 @@ $$('.viewer-mode-btn').forEach(button=>button.onclick=e=>{e.stopPropagation();vi
 $('#viewer').onclick=e=>{if(e.target.id==='viewer')closeViewer()};
 $('#viewer').addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStartX=t.clientX;touchStartY=t.clientY},{passive:true});
 $('#viewer').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-touchStartX,dy=t.clientY-touchStartY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))moveViewer(dx<0?1:-1)},{passive:true});
-$('#tipsClose').onclick=closeTips;
-$('#tipsModal').onclick=e=>{if(e.target.id==='tipsModal')closeTips()};
 $('#sourcesClose').onclick=closeSources;
 $('#sourcesModal').onclick=e=>{if(e.target.id==='sourcesModal')closeSources()};
 $('#petDetailClose').onclick=closePetDetail;
 $('#petDetailModal').onclick=e=>{if(e.target.id==='petDetailModal')closePetDetail()};
-document.addEventListener('keydown',e=>{if($('#petDetailModal').classList.contains('show')){if(e.key==='Escape')closePetDetail()}else if($('#viewer').classList.contains('show')){if(e.key==='Escape')closeViewer();else if(e.key==='ArrowLeft')moveViewer(-1);else if(e.key==='ArrowRight')moveViewer(1)}else if(e.key==='Escape'&&$('#tipsModal').classList.contains('show'))closeTips();else if(e.key==='Escape'&&$('#sourcesModal').classList.contains('show'))closeSources()});
+document.addEventListener('keydown',e=>{if($('#petDetailModal').classList.contains('show')){if(e.key==='Escape')closePetDetail()}else if($('#viewer').classList.contains('show')){if(e.key==='Escape')closeViewer();else if(e.key==='ArrowLeft')moveViewer(-1);else if(e.key==='ArrowRight')moveViewer(1)}else if(e.key==='Escape'&&$('#sourcesModal').classList.contains('show'))closeSources()});
 $$('.category').forEach(btn=>btn.onclick=()=>{state.type=btn.dataset.type;state.search='';$('#archiveSearch').value='';render();});
 $('#sort').onchange=e=>{state.sort=e.target.value;try{localStorage.setItem(ARCHIVE_SORT_KEY,state.sort);}catch{}render();};
 if($('#archiveCurrentOnly'))$('#archiveCurrentOnly').onchange=e=>{state.currentOnly=e.target.checked;render();};
 $('#archiveSearch').oninput=e=>{state.search=e.target.value;render();};
 $$('.pet-filter-btn').forEach(btn=>btn.onclick=()=>{state.petKind=btn.dataset.kind;$$('.pet-filter-btn').forEach(b=>b.classList.toggle('active',b===btn));render();});
 $$('.legend-view-btn').forEach(btn=>btn.onclick=()=>{state.legendView=btn.dataset.view;render();});
-$('#sectionTipsBtn').onclick=openTips;
 $('#openSources').onclick=openSources;
 function initFromHash(){
   const type=(location.hash.match(/type=([^&]+)/)||[])[1];
@@ -486,3 +419,4 @@ function initFromHash(){
 }
 window.addEventListener('hashchange',initFromHash);
 initFromHash();
+
