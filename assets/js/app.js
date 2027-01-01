@@ -292,7 +292,8 @@ function render(){
     location.hash='type=action';
     return;
   }
-  $('#feed').innerHTML=rows.map(item=>{
+  const luckyHint=state.type==='lucky'?'<div class="lucky-order-hint">※ 「韓服 #」代表<strong>韓服推出順序</strong>；下方日期為韓服推出日期。台服與韓服的上架組合、批次可能不同。</div>':'';
+  $('#feed').innerHTML=luckyHint+rows.map(item=>{
     const kind=item.type==='pet'?`<div class="kind-chip ${kindKey(item.kind)}">${normKind(item.kind)}</div>`:'';
     const twStatus=getTwStatusChip(item);
     const tags=(kind||twStatus)?`<div class="entry-tags">${kind}${twStatus}</div>`:'';
