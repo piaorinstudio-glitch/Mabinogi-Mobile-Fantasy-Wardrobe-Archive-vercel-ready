@@ -419,3 +419,16 @@ function initFromHash(){
 window.addEventListener('hashchange',initFromHash);
 initFromHash();
 
+
+(() => {
+  const button=document.getElementById('backToTop');
+  if(!button)return;
+  const sync=()=>{button.hidden=window.scrollY<Math.max(320,window.innerHeight*0.6);};
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync,{passive:true});
+  button.addEventListener('click',()=>{
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,left:0,behavior:reduced?'instant':'smooth'});
+  });
+  sync();
+})();
