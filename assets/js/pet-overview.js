@@ -6,11 +6,11 @@
   const tbody = document.getElementById('petOverviewRows');
   const count = document.getElementById('petOverviewCount');
   const tags = document.getElementById('petOverviewTags');
-  const epicToggle = document.getElementById('petOverviewEpic');
-  const legendToggle = document.getElementById('petOverviewLegend');
+  const grades = ['基礎','S','SS'];
+  const toggles = ['petOverviewBase','petOverviewS','petOverviewSS'].map(id => document.getElementById(id));
   const table = dialog?.querySelector('.pet-overview-table');
   const M = window.MABI;
-  if (!button || !dialog || !M || !epicToggle || !legendToggle || !table || !tags) return;
+  if (!button || !dialog || !M || toggles.some(toggle => !toggle) || !table || !tags) return;
   const create = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -19,33 +19,99 @@
   };
   const rows = () => {
     const seen = new Set();
-    return M.DATA.filter(item => item.type === 'pet').flatMap(item =>
-      (item.variants || []).filter(v => v && typeof v === 'object' && v.ko && v.rarity).map(v => {
-        const family = M.PET_SKILL_FAMILIES[M.PET_FAMILY_BY_KO[v.ko]] || {};
-        const tw = M.PET_TW_LEVEL_ONE?.[v.ko];
-        const nativeEpic = v.rarity === '史詩';
-        const stats = M.PET_STATS[v.ko] || [];
-        return { v, stats, nativeEpic,
-          epicName: nativeEpic ? family.epic : family.base,
-          epicEffect: nativeEpic ? (tw?.epicEffect ?? family.epicEffect) : (tw?.baseEffect ?? family.baseEffect),
-          legendName: nativeEpic ? family.legendEpic : family.epic,
-          legendEffect: nativeEpic ? family.legendEpicEffect : family.epicEffect
-        };
-      })
-    ).filter(r => {
-      const key = r.v.ko + '\u0000' + r.v.rarity;
+    const variants = M.DATA.filter(item => item.type === 'pet').flatMap(item =>
+      (item.variants || []).filter(v => v && typeof v === 'object' && v.ko && v.rarity)
+    ).filter(v => {
+      const key = v.ko + '\u0000' + v.rarity;
       if (seen.has(key)) return false;
       seen.add(key); return true;
     });
+    // Compare the stages actually available in this family. An individual pet
+    // still has only its original two obtainable stages (see the grade note).
+    const availability = new Map();
+    for (const v of variants) {
+      const key = M.PET_FAMILY_BY_KO[v.ko] || v.ko;
+      if (!availability.has(key)) availability.set(key, new Set());
+      const set = availability.get(key);
+      set.add('S'); set.add(v.rarity === '史詩' ? 'SS' : '基礎');
+    }
+    return variants.map(v => {
+      const key = M.PET_FAMILY_BY_KO[v.ko] || v.ko;
+      const family = M.PET_SKILL_FAMILIES[key] || {};
+      const tw = M.PET_TW_LEVEL_ONE?.[v.ko];
+      const stats = M.PET_STATS[v.ko] || [];
+      const skills = [
+        {grade:'基礎',name:family.base,effect:tw?.baseEffect ?? family.baseEffect},
+        {grade:'S',name:family.epic,effect:tw?.epicEffect ?? family.epicEffect},
+        {grade:'SS',name:family.legendEpic,effect:family.legendEpicEffect}
+      ].filter(s => availability.get(key).has(s.grade));
+      return {v,stats,skills};
+    });
   };
-  function skillCell(name, effect, grade) {
-    const td = create('td');
-    td.append(create('span', grade, 'pet-overview-grade'));
-    const label = petSkillNameText(name);
-    if (label !== '詳細數值缺失') td.append(create('strong', label, 'pet-overview-skill'));
-    const description = create('div', '', 'pet-overview-effect');
-    renderPetSkillEffect(description, effect);
-    td.append(description);
+  // Presentation-only normalization of equivalent wording. Conditions, units,
+  // source qualifiers and unknown values remain intact. Unmatched effects
+  // stay separate; never infer a number or blend fixed points with percentages.
+  function compactEffect(value) {
+    return petSkillEffectText(value)
+      .replace(/寵物主人/g,'主人')
+      .replace(/施放時，/g,'')
+      .replace(/於 (\d+(?:\.\d+)?) 秒期間，/g,'$1 秒內')
+      .replace(/\n(?!詳細數值缺失)/g,' ')
+      .replace(/主人強擊傷害提升 (\d+(?:\.\d+)?)%，持續 (\d+) 秒/g,'$2 秒內主人的強擊傷害增加 $1%')
+      .replace(/(?:施放後 )?(\d+) 秒內，?主人的強擊傷害增加/g,'$1 秒內主人的強擊傷害增加')
+      .replace(/(\d+) 秒內提高主人的連段傷害 (\d+(?:\.\d+)?)%/g,'$1 秒內主人的連段傷害增加 $2%')
+      .replace(/(\d+) 秒內將主人的技能使用速度、攻擊速度、施法及蓄力速度增加 (\d+(?:\.\d+)?)%/g,'$1 秒內提高主人的技能使用速度、攻擊速度、施法及蓄力速度 $2%')
+      .replace(/(\d+) 秒內使主人鎖定的敵人 1 名移動速度降低 (\d+(?:\.\d+)?)%/g,'$1 秒內降低主人鎖定的一名敵人移動速度 $2%')
+      .replace(/(\d+) 秒內使主人鎖定的 1 名敵人的移動速度減少 (\d+(?:\.\d+)?)%/g,'$1 秒內降低主人鎖定的一名敵人移動速度 $2%')
+      .replace(/主人被破防時可施放。 ?(\d+) 秒內(?:寵物自身的|同行寵物的)攻擊力增加 (\d+(?:\.\d+)?)%/g,'主人被破防時可施放，使同行寵物自身攻擊力提升 $2%，持續 $1 秒')
+      .replace(/冷卻時間：/g,'冷卻：')
+      .replace(/([0-9]) 秒/g,'$1秒');
+  }
+  const numberPattern = /(\d+(?:\.\d+)?)(%|秒|點|個|名)?/g;
+  function partsOf(value) {
+    const text = compactEffect(value);
+    const numbers = [], literals = [];
+    let last = 0;
+    for (const match of text.matchAll(numberPattern)) {
+      literals.push(text.slice(last,match.index));
+      numbers.push({value:match[1],unit:match[2] || ''});
+      last = match.index + match[0].length;
+    }
+    literals.push(text.slice(last));
+    return {text,numbers,literals,key:JSON.stringify([literals,numbers.map(n=>n.unit)])};
+  }
+  function mergeEffects(group) {
+    const {literals,numbers} = group[0].parts;
+    return literals.map((literal,index) => {
+      if (index === numbers.length) return literal;
+      const values = group.map(s=>s.parts.numbers[index].value + s.parts.numbers[index].unit);
+      return literal + (values.every(v=>v===values[0]) ? values[0] : values.join('／'));
+    }).join('');
+  }
+  function skillCell(skills) {
+    const td = create('td','','pet-overview-skills');
+    if (!skills.length) { td.textContent = '—'; return td; }
+    const labels = [...new Set(skills.map(s=>petSkillNameText(s.name).replace(/\s+S{1,2}$/,'')).filter(s=>s !== '詳細數值缺失'))];
+    if (labels.length) {
+      const name = create('strong',labels.join('／'),'pet-overview-skill');
+      td.append(name);
+    }
+    const groups = [];
+    for (const skill of skills) {
+      const parts = partsOf(skill.effect);
+      const item = {...skill,parts};
+      const last = groups[groups.length - 1];
+      if (last && last[0].parts.key === parts.key) last.push(item);
+      else groups.push([item]);
+    }
+    for (const group of groups) {
+      const line = create('div','','pet-overview-skill-line');
+      line.append(create('span',group.map(s=>s.grade).join('／'),'pet-overview-grade'));
+      const description = create('div','','pet-overview-effect');
+      renderPetSkillEffect(description,mergeEffects(group));
+      line.append(description);
+      td.append(line);
+    }
     return td;
   }
   // Split whitespace-delimited input into independent AND filters; keep the current
@@ -91,16 +157,15 @@
     render();
   }
   function render() {
-    const showEpic = epicToggle.checked;
-    const showLegend = legendToggle.checked;
-    document.getElementById('petOverviewEpicHead').hidden = !showEpic;
-    document.getElementById('petOverviewLegendHead').hidden = !showLegend;
-    table.dataset.skillColumns = String(Number(showEpic) + Number(showLegend));
+    const selected = grades.filter((_,index)=>toggles[index].checked);
+    const showSkills = selected.length > 0;
+    document.getElementById('petOverviewSkillHead').hidden = !showSkills;
+    table.dataset.skillColumns = String(Number(showSkills));
     const all = rows();
     const queries = [...terms,...tokenize(search.value)].map(normalize);
     const statNames = new Set(Object.keys(PET_STAT_META).map(normalize));
     const filtered = all.filter(r => {
-      const haystack = normalize([M.displayName(r.v.zh),r.v.zh,r.v.ko,r.v.rarity,...r.stats,r.epicName,r.epicEffect,r.legendName,r.legendEffect].join(' '));
+      const haystack = normalize([M.displayName(r.v.zh),r.v.zh,r.v.ko,r.v.rarity,...r.stats,...r.skills.flatMap(s=>[s.name,s.effect,s.grade])].join(' '));
       const fixed = r.stats.map(normalize);
       return queries.every(q => statNames.has(q) ? fixed.includes(q) : haystack.includes(q));
     });
@@ -120,13 +185,12 @@
       }
       fixed.append(pills);
       tr.append(name,fixed);
-      if (showEpic) tr.append(skillCell(r.epicName,r.epicEffect,r.nativeEpic?'原生史詩 S':'升階史詩'));
-      if (showLegend) tr.append(skillCell(r.legendName,r.legendEffect,r.nativeEpic?'傳說 SS':'傳說 S'));
+      if (showSkills) tr.append(skillCell(r.skills.filter(s=>selected.includes(s.grade))));
       frag.append(tr);
     }
     if (!filtered.length) {
       const tr = create('tr'), td = create('td','沒有符合的寵物。');
-      td.colSpan=2 + Number(showEpic) + Number(showLegend); tr.append(td); frag.append(tr);
+      td.colSpan=2 + Number(showSkills); tr.append(td); frag.append(tr);
     }
     tbody.replaceChildren(frag);
   }
@@ -147,8 +211,7 @@
       terms.pop(); renderTags(); render();
     }
   });
-  epicToggle.addEventListener('change',render);
-  legendToggle.addEventListener('change',render);
+  toggles.forEach(toggle=>toggle.addEventListener('change',render));
   document.getElementById('petOverviewClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
   dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;button.focus();});

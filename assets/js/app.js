@@ -150,7 +150,7 @@ function openPetDetail(button){
   rarityEl.className=`rarity-badge ${rarityKey(rarity)}`;
 
   const versionEl=$('#petSkillVersion');
-  versionEl.textContent=nativeEpic?'原生史詩｜技能 S':'升階至史詩｜技能';
+  versionEl.textContent=nativeEpic?'S':'基礎';
   versionEl.className=`pet-skill-version-chip ${nativeEpic?'native':'promoted'}`;
 
   const currentSkillName=nativeEpic?family.epic:family.base;
@@ -167,7 +167,7 @@ function openPetDetail(button){
     :family.epicEffect;
   const legendWrap=$('#petLegendSkill');
   const legendVersionEl=$('#petLegendSkillVersion');
-  if(legendVersionEl)legendVersionEl.textContent=nativeEpic?'升階至傳說｜技能 SS':'升階至傳說｜技能 S';
+  if(legendVersionEl)legendVersionEl.textContent=nativeEpic?'SS':'S';
   $('#petLegendSkillName').textContent=petSkillNameText(legendSkillName);
   $('#petLegendSkillName').hidden=$('#petLegendSkillName').textContent==='詳細數值缺失';
   renderPetSkillEffect($('#petLegendSkillEffect'),legendSkillEffect);

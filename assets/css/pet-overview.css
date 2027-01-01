@@ -40,3 +40,14 @@
 .pet-overview-effect{white-space:pre-line;overflow-wrap:anywhere}
 .pet-overview-effect .pet-missing-detail{display:inline}
 @media(max-width:760px){.pet-overview-btn{height:44px;padding:0 13px;font-size:.82rem}.pet-overview-dialog{max-height:92dvh}.pet-overview-header,.pet-overview-controls{padding:12px}.pet-overview-scroll{padding:0 10px 12px}.pet-overview-table{min-width:900px}.pet-overview-table[data-skill-columns="1"]{min-width:660px}.pet-overview-table[data-skill-columns="0"]{min-width:390px}.pet-overview-table th,.pet-overview-table td{padding:9px}.pet-overview-name{min-width:120px}}
+
+/* Compact family-grade comparison; fixed stat palette and non-wrapping pills are unchanged. */
+.pet-overview-table[data-skill-columns="1"]{min-width:760px}
+.pet-overview-table[data-skill-columns="1"] .pet-overview-name{width:21%}
+.pet-overview-table[data-skill-columns="1"] .pet-overview-fixed{width:25%}
+.pet-overview-skills{min-width:360px}
+.pet-overview-skill-line{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px;align-items:baseline;margin-top:4px}
+.pet-overview-skill-line + .pet-overview-skill-line{border-top:1px solid #eadfce;padding-top:6px}
+.pet-overview-skill-line .pet-overview-grade{min-width:72px;margin:0;white-space:nowrap}
+.pet-overview-skill-line .pet-overview-effect{white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:760px){.pet-overview-table[data-skill-columns="1"]{min-width:760px}.pet-overview-skills{min-width:340px}}
