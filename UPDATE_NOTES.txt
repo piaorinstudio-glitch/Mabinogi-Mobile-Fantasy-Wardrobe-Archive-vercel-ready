@@ -1,3 +1,12 @@
+【2027-01-01 補查｜韓服 12/31、台服 12/30】
+基準 main：1aca5b2204684ecd4af5ac38f1e753b3c5f42e54
+新增 pet-27 寵物｜붉은 양탈 아기 늑대 → 紅色羊裝小狼（暫譯），菁英／限定；2026/12/31 維護後至 2027/01/14 05:59 KST（台灣 04:59）；4,900 M Cash，每角色1次，附頂級寵物票券20、寵物票券20、未加工黃金原石30，商城點數490。固有技能、升階技能、固定同行能力缺乏可核實資料，標記資料缺失；台服未確認推出。
+官方公告：https://mabinogimobile.nexon.com/News/Notice/3611084
+實體圖：image/pet-27.png；官方來源 https://dszw1qtcnsa5e.cloudfront.net/community/20261229/4fbd429f-293d-496c-a2e2-21039bf91ea0/1%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%82%B4%EB%B6%80%EC%9D%B4%EB%AF%B8%EC%A7%80900x7501.png；900×750 PNG，保留完整預覽，不裁切。
+台服 pet-11 雪人浣熊 12/30 05:59 到期，保留曾推出狀態；其原有期限已由上次更新設定，本次確認核對日期。來源：https://forum.nexon.com/MabinogiMobileTW/board_view?board=7125&thread=3594956
+台服新年資源套組（https://forum.nexon.com/MabinogiMobileTW/board_view?board=7125&thread=3614510）非全套外觀商品，不新增卡。12/23 冬季慶典鹿妖精、冬季慶典妖精及12/30 喜氣羊羊帽子屬免費活動外觀，不擅加新分類或歸入付費全套套組；另行待使用者決定分類。韓服樂器選擇箱不屬現有分類。遊戲內既有外觀／動作顯示修正不更換無證據的圖檔。
+新增：data/update-20270101.js、image/pet-27.png；替換：index.html、UPDATE_NOTES.txt。保留原有所有卡片與動作箱建置流程。
+
 【2026-12-23 聖誕相簿版面微調】
 依使用者要求，最左改雪人合照，最右使用原始 1920×1080 街道合照（新傳原圖與既有 image/seasonal/christmas-2026-friends.webp Git blob 完全相同，直接重用，無裁切、無重複新增）。中間仍為三人合照與噴雪合照；四張照片保留各自比例，外側大橫幅、內側小照片交疊並錯落旋轉，接近原站相簿。保留共用站內放大視窗與節慶自動關閉時間。
 替換：assets/css/christmas-2026.css、assets/js/christmas-2026.js、index.html、UPDATE_NOTES.txt；圖片實體檔均沿用。
