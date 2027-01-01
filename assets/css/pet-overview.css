@@ -123,3 +123,9 @@
 .pet-overview-muted{font-size:.85rem}
 .pet-overview-toggle,.pet-overview-action,.pet-overview-primary{font-size:.9rem}
 .pet-overview-search-tag{font-size:.9rem}
+
+/* Keep the grade next to its skill name, with the effect using the full column. */
+.pet-overview-table .pet-overview-skill-line{display:block}
+.pet-overview-skill-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;margin-bottom:3px}
+.pet-overview-skill-heading .pet-overview-skill{display:inline;margin:0;overflow-wrap:anywhere}
+.pet-overview-skill-heading .pet-overview-grade{display:inline;margin:0;white-space:nowrap;flex:none}

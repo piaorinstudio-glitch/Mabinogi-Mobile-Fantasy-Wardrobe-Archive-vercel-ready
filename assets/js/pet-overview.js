@@ -122,11 +122,6 @@
   function skillCell(skills) {
     const td = create('td','','pet-overview-skills');
     if (!skills.length) { td.textContent = '—'; return td; }
-    const labels = [...new Set(skills.map(s=>petSkillNameText(s.name).replace(/\s+S{1,2}$/,'')).filter(s=>s !== '詳細數值缺失'))];
-    if (labels.length) {
-      const name = create('strong',labels.join('／'),'pet-overview-skill');
-      td.append(name);
-    }
     const groups = [];
     for (const skill of skills) {
       const parts = partsOf(skill.effect);
@@ -137,7 +132,11 @@
     }
     for (const group of groups) {
       const line = create('div','','pet-overview-skill-line');
-      line.append(create('span',group.map(s=>s.grade).join('／'),'pet-overview-grade'));
+      const heading = create('div','','pet-overview-skill-heading');
+      const labels = [...new Set(group.map(s=>petSkillNameText(s.name).replace(/\s+S{1,2}$/,'')).filter(s=>s !== '詳細數值缺失'))];
+      if (labels.length) heading.append(create('strong',labels.join('／'),'pet-overview-skill'));
+      heading.append(create('span',group.map(s=>s.grade).join('/'),'pet-overview-grade'));
+      line.append(heading);
       const description = create('div','','pet-overview-effect');
       renderPetSkillEffect(description,mergeEffects(group));
       line.append(description);
