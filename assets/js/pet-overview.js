@@ -101,9 +101,51 @@
       .replace(/冷卻時間：/g,'冷卻：')
       .replace(/([0-9]) 秒/g,'$1秒');
   }
-  const numberPattern = /(\d+(?:\.\d+)?)(%|秒|點|個|名)?/g;
+  // An internal missing-number token allows known fields to align with unknown
+  // fields without treating unknowns as zero or changing any source data.
+  const missingNumber = '\uE000';
+  function alignMissing(text) {
+    let m;
+    const P = missingNumber;
+    const result = (text,note='') => ({text,note});
+    // Raccoon: same fixed damage reduction and trigger; SS duration unknown.
+    if ((m=text.match(/^主人被破防時可施放。 ?(\d+(?:\.\d+)?)秒內主人的傷害減少增加 (\d+(?:\.\d+)?)。（冷卻：(\d+)秒）$/)))
+      return result('主人被破防時可施放，主人傷害減少增加 '+m[2]+'，持續 '+m[1]+'秒。（冷卻：'+m[3]+'秒）');
+    if ((m=text.match(/^主人被破防時可施放，增加主人的傷害減少 (\d+(?:\.\d+)?)。（冷卻：(\d+)秒；持續時間尚缺）\n詳細數值缺失$/)))
+      return result('主人被破防時可施放，主人傷害減少增加 '+m[1]+'，持續 '+P+'秒。（冷卻：'+m[2]+'秒）');
+    // Norwegian forest cat: known threshold, duration and cooldown. Do not
+    // assume the higher grades repeat the base healing interval or ratio.
+    if ((m=text.match(/^主人的生命值在 (\d+(?:\.\d+)?)% 以下時可施放。施放後 (\d+)秒內，每 (\d+)秒恢復主人最大生命值的 (\d+(?:\.\d+)?)%。（冷卻：(\d+)秒）$/)))
+      return result('主人生命值不高於 '+m[1]+'% 時可施放，持續 '+m[2]+'秒恢復主人生命值。恢復間隔：'+m[3]+'秒，恢復比例：最大生命值的 '+m[4]+'%。（冷卻：'+m[5]+'秒）');
+    if ((m=text.match(/^主人生命值不高於 (\d+(?:\.\d+)?)% 時可施放，在 (\d+)秒內定期恢復主人最大生命值。（冷卻：(\d+)秒；間隔及恢復比例尚缺）\n詳細數值缺失$/)))
+      return result('主人生命值不高於 '+m[1]+'% 時可施放，持續 '+m[2]+'秒恢復主人生命值。恢復間隔：'+P+'秒，恢復比例：最大生命值的 '+P+'%。（冷卻：'+m[3]+'秒）');
+    // Gecko damage boost.
+    if ((m=text.match(/^(\d+)秒內主人的絕招技能造成的傷害增加 (\d+(?:\.\d+)?)%。（冷卻：(\d+)秒）$/)))
+      return result(m[1]+'秒內主人的絕招技能造成的傷害增加 '+m[2]+'%。（冷卻：'+m[3]+'秒）');
+    if ((m=text.match(/^(\d+)秒內提高主人絕招技能造成的傷害。（冷卻：(\d+)秒；傷害增幅尚缺）\n詳細數值缺失$/)))
+      return result(m[1]+'秒內主人的絕招技能造成的傷害增加 '+P+'%。（冷卻：'+m[2]+'秒）');
+    // Sheepdog: preserve the preview qualification on the applicable grades.
+    if ((m=text.match(/^(\d+)秒內主人造成的傷害增加 (\d+(?:\.\d+)?)%，快速技能增加 (\d+(?:\.\d+)?)（韓服預覽值）。（冷卻：(\d+)秒）$/)))
+      return result(m[1]+'秒內主人造成的傷害增加 '+m[2]+'%，快速技能增加 '+m[3]+'。（冷卻：'+m[4]+'秒）','快速技能為韓服預覽值');
+    if ((m=text.match(/^(\d+)秒內提高主人造成的傷害，快速技能增加 (\d+(?:\.\d+)?)。（冷卻：(\d+)秒；傷害增幅尚缺）\n詳細數值缺失$/)))
+      return result(m[1]+'秒內主人造成的傷害增加 '+P+'%，快速技能增加 '+m[2]+'。（冷卻：'+m[3]+'秒）');
+    // Marten: skill power known; missing attack multiplier is not inferred.
+    if ((m=text.match(/^(\d+)秒內主人的技能威力增加 (\d+(?:\.\d+)?)、攻擊力增加 (\d+(?:\.\d+)?)%。（冷卻：(\d+)秒）$/)))
+      return result(m[1]+'秒內主人技能威力增加 '+m[2]+'、攻擊力增加 '+m[3]+'%。（冷卻：'+m[4]+'秒）');
+    if ((m=text.match(/^(\d+)秒內提升主人的技能威力 (\d+(?:\.\d+)?) 及攻擊力。（冷卻：(\d+)秒；攻擊力增幅尚缺）\n詳細數值缺失$/)))
+      return result(m[1]+'秒內主人技能威力增加 '+m[2]+'、攻擊力增加 '+P+'%。（冷卻：'+m[3]+'秒）');
+    // Pig: community-reported values must retain their reference status.
+    if ((m=text.match(/^(\d+)秒內主人的追加攻擊發動機率增加 (\d+(?:\.\d+)?)%。（冷卻：(\d+)秒）$/)))
+      return result(m[1]+'秒內主人的追加攻擊發動機率增加 '+m[2]+'%。（冷卻：'+m[3]+'秒）');
+    if ((m=text.match(/^(\d+)秒內提高主人的追加攻擊發動機率。（玩家資料庫參考冷卻：(\d+)秒；機率尚缺）\n詳細數值缺失$/)))
+      return result(m[1]+'秒內主人的追加攻擊發動機率增加 '+P+'%。（冷卻：'+m[2]+'秒）','冷卻為玩家資料庫參考值');
+    if ((m=text.match(/^玩家資料庫參考：(\d+)秒內提高主人的追加攻擊發動機率 (\d+(?:\.\d+)?)%，冷卻 (\d+)秒。韓服 SS 面板尚待確認。\n詳細數值缺失$/)))
+      return result(m[1]+'秒內主人的追加攻擊發動機率增加 '+m[2]+'%。（冷卻：'+m[3]+'秒）','所有數值為玩家資料庫參考，韓服面板待確認');
+    return result(text);
+  }
+  const numberPattern = /(\d+(?:\.\d+)?|\uE000)(%|秒|點|個|名)?/g;
   function partsOf(value) {
-    const text = compactEffect(value);
+    const {text,note} = alignMissing(compactEffect(value));
     const numbers = [], literals = [];
     let last = 0;
     for (const match of text.matchAll(numberPattern)) {
@@ -112,15 +154,29 @@
       last = match.index + match[0].length;
     }
     literals.push(text.slice(last));
-    return {text,numbers,literals,key:JSON.stringify([literals,numbers.map(n=>n.unit)])};
+    return {text,note,numbers,literals,key:JSON.stringify([literals,numbers.map(n=>n.unit)])};
   }
   function mergeEffects(group) {
     const {literals,numbers} = group[0].parts;
     return literals.map((literal,index) => {
       if (index === numbers.length) return literal;
-      const values = group.map(s=>s.parts.numbers[index].value + s.parts.numbers[index].unit);
+      const values = group.map(s=>{
+        const n=s.parts.numbers[index];
+        return n.value===missingNumber ? missingNumber : n.value+n.unit;
+      });
       return literal + (values.every(v=>v===values[0]) ? values[0] : values.join('／'));
     }).join('');
+  }
+  function renderOverviewEffect(el,value) {
+    const tokens=String(value).split(/(\uE000|詳細數值缺失)/g);
+    el.replaceChildren();
+    for(const token of tokens){
+      if(!token) continue;
+      if(token===missingNumber || token==='詳細數值缺失'){
+        const marker=create('span','缺','pet-overview-missing-value');
+        marker.title='詳細數值缺失';marker.setAttribute('aria-label','詳細數值缺失');el.append(marker);
+      } else el.append(document.createTextNode(token));
+    }
   }
   function skillCell(skills) {
     const td = create('td','','pet-overview-skills');
@@ -141,7 +197,14 @@
       heading.append(create('span',group.map(s=>s.grade).join('/'),'pet-overview-grade'));
       line.append(heading);
       const description = create('div','','pet-overview-effect');
-      renderPetSkillEffect(description,mergeEffects(group));
+      renderOverviewEffect(description,mergeEffects(group));
+      const notes = new Map();
+      for (const item of group) {
+        if (!item.parts.note) continue;
+        if (!notes.has(item.parts.note)) notes.set(item.parts.note,[]);
+        notes.get(item.parts.note).push(item.grade);
+      }
+      if(notes.size) description.append(create('small',[...notes].map(([note,grades])=>grades.join('/')+'：'+note).join('；'),'pet-overview-reference-note'));
       line.append(description);
       td.append(line);
     }

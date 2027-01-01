@@ -146,3 +146,7 @@
 .pet-skill-name[data-grade="基礎"]{color:#6847a5}
 .pet-skill-name[data-grade="S"]{color:#a03760}
 .pet-skill-name[data-grade="SS"]{color:#88621a}
+
+/* Missing parameters remain inline, in grade order, and never imply zero. */
+.pet-overview-missing-value{color:#b42338;font-weight:800}
+.pet-overview-reference-note{display:block;color:#796a5b;font-size:.82rem;line-height:1.35;margin-top:2px}
