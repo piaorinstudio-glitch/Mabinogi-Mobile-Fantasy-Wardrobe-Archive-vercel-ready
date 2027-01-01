@@ -23,7 +23,7 @@ js_files=list((ROOT/'assets/js').glob('*.js'))+list((ROOT/'data').glob('*.js'))
 for js in js_files:
     cp=subprocess.run(['node','--check',str(js)],capture_output=True,text=True)
     if cp.returncode: ERRORS.append(f'{js.relative_to(ROOT)}: JS syntax error\n{cp.stderr}')
-load_order=[ROOT/'data/ads-config.js',ROOT/'assets/js/ads.js',ROOT/'data/catalog.js',ROOT/'data/pets.js',ROOT/'data/site-config.js',ROOT/'assets/js/app.js']
+load_order=[ROOT/'data/catalog.js',ROOT/'data/pets.js',ROOT/'data/site-config.js',ROOT/'assets/js/app.js']
 combined='\n'.join(f.read_text(encoding='utf-8') for f in load_order)
 tmp=ROOT/'.validate-combined.js'; tmp.write_text(combined,encoding='utf-8')
 cp=subprocess.run(['node','--check',str(tmp)],capture_output=True,text=True)

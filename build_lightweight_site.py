@@ -17,7 +17,7 @@ if out.exists():
 out.mkdir()
 
 for fname in ['index.html', 'about.html', 'privacy.html', 'contact.html',
-              'ads.txt', 'robots.txt', 'sitemap.xml', 'favicon.svg']:
+              'robots.txt', 'sitemap.xml', 'favicon.svg']:
     source = root / fname
     if source.is_file():
         copy2(source, out / fname)
