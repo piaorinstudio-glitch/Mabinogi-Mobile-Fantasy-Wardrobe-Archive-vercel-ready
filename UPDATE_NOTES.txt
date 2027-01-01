@@ -203,3 +203,9 @@ https://mabinogimobile.nexon.com/News/Notice/3586172
 【驗證注意】
 此 ZIP 已於本地完成 JS 語法、部署 HTML 插入順序和路徑清單檢查；
 未實際提交到你的 GitHub、也尚未驗證對外網站的最新部署版本。
+
+【2027/01/02 寵物技能資料補查】
+新增 data/pet-skill-audit-20270102.js，index.html 於 app.js 之前載入；不修改寵物外觀、稀有度、卡片名稱、總表或圖片。
+來源：星月酒館公開玩家資料庫 https://starmoon.game-db.tw/game-data/pets/ （逐項來源已加入 PET_DETAIL_SOURCES），韓服官方 10/15 https://mabinogimobile.nexon.com/News/Notice/3562732、7/23 https://mabinogimobile.nexon.com/News/Update/3505479。
+貂、水獺、幽靈獵犬：依明確外觀名稱補 7 組固定同行能力。資料庫部分未開放條目將高級與稀有等級文字對調；官方分類保持不變，能力組合取具名條目，仍待韓服面板交叉確認。小豬 S/SS 的台灣資料庫衣裝條目使用暫譯技能名，只列已公開參考值，保留韓服確認標記。獵犬的係數 % 不當成固定傷害數字。其他新增項逐一比對已知資料，動態值未公開的保留缺失。
+韓服影片（已收錄來源）：https://www.youtube.com/watch?v=OwBCx0a_X8E 02:01 起有貂及水獺比較；本次僅核對公開描述，未重新讀取影格。另查 DCinside、Arca Live、Inven、YouTube；Naver Cafe 搜尋受 robots.txt 限制。12 月企鵝 4 種、雪花慶典小熊、紅色羊裝小狼仍缺可核實同行能力與各階技能面板，不以稱號或同族推算。
