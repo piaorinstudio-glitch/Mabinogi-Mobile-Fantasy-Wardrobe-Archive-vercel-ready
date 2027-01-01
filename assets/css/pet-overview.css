@@ -65,7 +65,6 @@
 .pet-overview-muted{display:block;font-size:.76rem;color:#796a5b;font-weight:400;margin-top:4px}
 .pet-overview-variant-label{display:flex;align-items:start;gap:7px;cursor:pointer}
 .pet-overview-variant-label input{width:16px;height:16px;flex:none;margin:3px 0 0;accent-color:#8b6b4e}
-.pet-overview-variant-row .rarity-badge{display:inline-block;margin-top:5px}
 .pet-overview-variant-row .pet-overview-name{padding-left:18px}
 .pet-overview-compare-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e8d8c4;background:#fffaf2;padding:10px 22px;flex:none}
 .pet-overview-compare-picks{display:flex;gap:5px;flex-wrap:wrap;min-width:0;flex:1}
@@ -78,3 +77,10 @@
 .pet-overview-compare-table thead th:first-child{z-index:3}
 .pet-overview-compare-table .pet-overview-pills{flex-wrap:wrap}
 @media(max-width:760px){.pet-overview-controls{gap:7px}.pet-overview-compare-bar{padding:8px 10px;flex-wrap:wrap}.pet-overview-compare-table th,.pet-overview-compare-table td{width:202px;min-width:202px;max-width:202px;padding:9px}.pet-overview-compare-table th:first-child{width:83px;min-width:83px;max-width:83px}.pet-overview-dialog .pet-overview-scroll{flex:1 1 auto}}
+
+/* Use the original rarity hues with darker foregrounds for light paper backgrounds. */
+.pet-overview-rarity-name{font-weight:800}
+.pet-overview-rarity-epic{color:#a03760}
+.pet-overview-rarity-elite{color:#6847a5}
+.pet-overview-rarity-rare{color:#226183}
+.pet-overview-rarity-advanced{color:#286842}

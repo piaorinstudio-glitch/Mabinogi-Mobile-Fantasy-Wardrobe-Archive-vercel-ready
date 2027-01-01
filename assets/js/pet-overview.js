@@ -30,6 +30,11 @@
   };
   const familyName = r => familyLabels[r.key] || M.displayName(r.v.zh) || r.v.ko;
   const variantName = r => M.displayName(r.v.zh) || r.v.ko;
+  function coloredName(r) {
+    const name = create('span',variantName(r),'pet-overview-rarity-name '+ 'pet-overview-'+rarityKey(r.v.rarity));
+    name.title='原生稀有度：'+r.v.rarity;
+    return name;
+  }
   const rowId = r => r.v.ko + '\u0000' + r.v.rarity;
   if (!button || !dialog || !M || toggles.some(toggle => !toggle) || !table || !tags) return;
   const create = (tag, text, cls) => {
@@ -202,10 +207,9 @@
     const choice=create('label','','pet-overview-variant-label');
     const checkbox=create('input'); checkbox.type='checkbox';
     checkbox.checked=comparison.has(rowId(r)); checkbox.disabled=!checkbox.checked && comparison.size>=maxCompare;
-    checkbox.setAttribute('aria-label','加入比較：'+variantName(r));
+    checkbox.setAttribute('aria-label','加入比較：'+variantName(r)+'（'+r.v.rarity+'）');
     checkbox.addEventListener('change',()=>toggleComparison(r,checkbox.checked));
-    const title=create('span',variantName(r)); choice.append(checkbox,title); name.append(choice);
-    name.append(create('span',r.v.rarity,'rarity-badge '+rarityKey(r.v.rarity)));
+    choice.append(checkbox,coloredName(r)); name.append(choice);
     const fixed=create('td','','pet-overview-fixed');
     fixed.append(statsPills(r));
     tr.append(name,fixed);
@@ -249,8 +253,9 @@
     if(comparing && comparison.size<2) comparing=false;
     compareBar.hidden=comparison.size===0 && !comparing;
     comparePicks.replaceChildren(...Array.from(comparison.values()).map(r=>{
-      const chip=action(variantName(r)+' ×',()=>toggleComparison(r,false),'pet-overview-search-tag pet-overview-pick');
-      chip.setAttribute('aria-label','移除比較：'+variantName(r)); return chip;
+      const chip=action('',()=>toggleComparison(r,false),'pet-overview-search-tag pet-overview-pick');
+      chip.append(coloredName(r),create('span','×'));
+      chip.setAttribute('aria-label','移除比較：'+variantName(r)+'（'+r.v.rarity+'）'); return chip;
     }));
     compareButton.textContent=comparing?'返回總表':'比較（'+comparison.size+'/'+maxCompare+'）';
     compareButton.disabled=!comparing && comparison.size<2;
@@ -264,8 +269,9 @@
     const head=create('thead'), headRow=create('tr');
     headRow.append(create('th','比較項目'));
     for(const r of pets){
-      const th=create('th',variantName(r));
-      th.scope='col'; th.append(create('small',r.v.rarity,'pet-overview-muted'));headRow.append(th);
+      const th=create('th'); th.scope='col';
+      th.setAttribute('aria-label',variantName(r)+'（'+r.v.rarity+'）');
+      th.append(coloredName(r));headRow.append(th);
     }
     head.append(headRow);grid.append(head);
     const body=create('tbody');
