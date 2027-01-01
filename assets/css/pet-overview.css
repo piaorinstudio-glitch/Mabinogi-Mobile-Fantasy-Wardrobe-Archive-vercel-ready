@@ -112,3 +112,14 @@
 .pet-overview-table[data-skill-columns="0"] thead th:nth-child(2){width:54%}
 .pet-overview-table[data-skill-columns="1"] thead th:first-child,.pet-overview-table[data-skill-columns="1"] thead th:nth-child(2){width:28%}
 .pet-overview-table[data-skill-columns="1"] thead th:nth-child(3){width:44%}
+
+/* Readable text without expanding the overall dialog width. */
+.pet-overview-table,.pet-overview-compare-table{font-size:1rem;line-height:1.4}
+.pet-overview-table th,.pet-overview-table td{padding-top:6px;padding-bottom:6px}
+.pet-overview-rarity-name{font-size:1rem}
+.pet-overview-ko{font-size:.84rem;line-height:1.3}
+.pet-overview-pills .pet-stat-pill{min-height:28px;padding:0 6px;font-size:.90rem}
+.pet-overview-table .pet-overview-grade{font-size:.85rem}
+.pet-overview-muted{font-size:.85rem}
+.pet-overview-toggle,.pet-overview-action,.pet-overview-primary{font-size:.9rem}
+.pet-overview-search-tag{font-size:.9rem}
