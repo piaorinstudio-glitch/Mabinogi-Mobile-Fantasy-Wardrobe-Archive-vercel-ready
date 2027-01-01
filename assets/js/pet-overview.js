@@ -7,7 +7,7 @@
   const count = document.getElementById('petOverviewCount');
   const tags = document.getElementById('petOverviewTags');
   const grades = ['基礎','S','SS'];
-  const toggles = ['petOverviewBase','petOverviewS','petOverviewSS'].map(id => document.getElementById(id));
+  const skillToggle = document.getElementById('petOverviewShowSkills');
   const table = dialog?.querySelector('.pet-overview-table');
   const M = window.MABI;
   const compareBar = document.getElementById('petOverviewCompareBar');
@@ -35,7 +35,7 @@
     return name;
   }
   const rowId = r => r.v.ko + '\u0000' + r.v.rarity;
-  if (!button || !dialog || !M || toggles.some(toggle => !toggle) || !table || !tags) return;
+  if (!button || !dialog || !M || !skillToggle || !table || !tags) return;
   const create = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -263,8 +263,8 @@
     comparePanel.replaceChildren(grid);
   }
   function render() {
-    const selected = grades.filter((_,index)=>toggles[index].checked);
-    const showSkills = selected.length > 0;
+    const showSkills = skillToggle.checked;
+    const selected = showSkills ? grades : [];
     document.getElementById('petOverviewSkillHead').hidden = !showSkills;
     document.getElementById('petOverviewGradeNote').hidden = !showSkills;
     table.dataset.skillColumns = String(Number(showSkills));
@@ -289,7 +289,7 @@
   }
   let previousOverflow = '';
   button.addEventListener('click', () => {
-    terms = []; composing = false; search.value = ''; comparing=false; toggles.forEach(toggle=>{toggle.checked=false;}); renderTags(); render(); previousOverflow = document.body.style.overflow;
+    terms = []; composing = false; search.value = ''; comparing=false; skillToggle.checked=false; renderTags(); render(); previousOverflow = document.body.style.overflow;
     dialog.showModal(); document.body.style.overflow = 'hidden'; scroll.scrollTop=0; search.focus();
   });
   search.addEventListener('input',inputChanged);
@@ -304,7 +304,7 @@
       terms.pop(); renderTags(); render();
     }
   });
-  toggles.forEach(el=>el.addEventListener('change',render));
+  skillToggle.addEventListener('change',render);
   compareButton.addEventListener('click',()=>{
     if(comparing){comparing=false;render();scroll.scrollTop=listScroll;}
     else if(comparison.size>=2){listScroll=scroll.scrollTop;comparing=true;render();scroll.scrollTop=0;}
