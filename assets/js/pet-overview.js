@@ -5,8 +5,11 @@
   const search = document.getElementById('petOverviewSearch');
   const tbody = document.getElementById('petOverviewRows');
   const count = document.getElementById('petOverviewCount');
+  const epicToggle = document.getElementById('petOverviewEpic');
+  const legendToggle = document.getElementById('petOverviewLegend');
+  const table = dialog?.querySelector('.pet-overview-table');
   const M = window.MABI;
-  if (!button || !dialog || !M) return;
+  if (!button || !dialog || !M || !epicToggle || !legendToggle || !table) return;
   const create = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -46,6 +49,11 @@
     return td;
   }
   function render() {
+    const showEpic = epicToggle.checked;
+    const showLegend = legendToggle.checked;
+    document.getElementById('petOverviewEpicHead').hidden = !showEpic;
+    document.getElementById('petOverviewLegendHead').hidden = !showLegend;
+    table.dataset.skillColumns = String(Number(showEpic) + Number(showLegend));
     const all = rows();
     const q = search.value.trim().toLocaleLowerCase();
     const filtered = all.filter(r => [r.v.zh,r.v.ko,r.v.rarity,...r.stats,r.epicName,r.epicEffect,r.legendName,r.legendEffect].join(' ').toLocaleLowerCase().includes(q));
@@ -56,20 +64,26 @@
       const name = create('th', M.displayName(r.v.zh) || r.v.ko, 'pet-overview-name');
       name.scope = 'row';
       name.append(create('small', r.v.ko, 'pet-overview-ko'),create('span',r.v.rarity,'rarity-badge '+rarityKey(r.v.rarity)));
-      const fixed = create('td');
-      if (!r.stats.length) fixed.append(create('span','詳細數值缺失','pet-missing-detail'));
+      const fixed = create('td','','pet-overview-fixed');
+      const pills = create('div','','pet-stat-pills pet-overview-pills');
+      if (!r.stats.length) pills.append(create('span','詳細數值缺失','pet-missing-detail'));
       for (const stat of r.stats) {
         const val = r.tw?.stats?.[stat] ?? r.kr?.stats?.[stat];
-        const line = create('div',stat + (Number.isFinite(val) ? ' +' + val : ''),'pet-overview-stat');
-        fixed.append(line);
+        // Share the original detail panel's exact in-game stat palette and pill design.
+        const pill = createPetStatPill(stat);
+        if (Number.isFinite(val)) pill.textContent += ' +' + val;
+        pills.append(pill);
       }
+      fixed.append(pills);
       if (r.tw || r.kr) fixed.append(create('small',r.tw ? '台服 Lv.1 已核對' : '韓服 Lv.1 面板','pet-overview-ko'));
-      tr.append(name,fixed,skillCell(r.epicName,r.epicEffect,r.nativeEpic?'原生史詩 S':'升階史詩'),skillCell(r.legendName,r.legendEffect,r.nativeEpic?'傳說 SS':'傳說 S'));
+      tr.append(name,fixed);
+      if (showEpic) tr.append(skillCell(r.epicName,r.epicEffect,r.nativeEpic?'原生史詩 S':'升階史詩'));
+      if (showLegend) tr.append(skillCell(r.legendName,r.legendEffect,r.nativeEpic?'傳說 SS':'傳說 S'));
       frag.append(tr);
     }
     if (!filtered.length) {
       const tr = create('tr'), td = create('td','沒有符合的寵物。');
-      td.colSpan=4; tr.append(td); frag.append(tr);
+      td.colSpan=2 + Number(showEpic) + Number(showLegend); tr.append(td); frag.append(tr);
     }
     tbody.replaceChildren(frag);
   }
@@ -79,6 +93,8 @@
     dialog.showModal(); document.body.style.overflow = 'hidden'; search.focus();
   });
   search.addEventListener('input',render);
+  epicToggle.addEventListener('change',render);
+  legendToggle.addEventListener('change',render);
   document.getElementById('petOverviewClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
   dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;button.focus();});
