@@ -18,10 +18,9 @@
   const controls = document.getElementById('petOverviewControls');
   const scroll = dialog?.querySelector('.pet-overview-scroll');
   const comparison = new Map();
-  const expanded = new Map();
-  let previousFilters = '', comparing = false, listScroll = 0;
+  let comparing = false, listScroll = 0;
   const maxCompare = 4;
-  // Group only by the existing verified family identifier, not similar clothing or names.
+  // Preserve family labels for searching without grouping the visible list.
   const familyLabels = {
     cat:'貓咪',retriever:'獵犬',bear:'小熊',fox:'小狐狸',pomeranian:'博美犬',rabbit:'兔子',
     raccoon:'浣熊',wolf:'小狼',owl:'小貓頭鷹',shih:'西施犬',hamster:'倉鼠',panda:'小熊貓',
@@ -201,7 +200,7 @@
     else if (!checked) comparison.delete(rowId(r));
     render();
   }
-  function variantRow(r, selected, showSkills, inFamily=false) {
+  function variantRow(r, selected, showSkills) {
     const tr=create('tr','','pet-overview-variant-row');
     const name=create('th','','pet-overview-name'); name.scope='row';
     const choice=create('label','','pet-overview-variant-label');
@@ -209,44 +208,13 @@
     checkbox.checked=comparison.has(rowId(r)); checkbox.disabled=!checkbox.checked && comparison.size>=maxCompare;
     checkbox.setAttribute('aria-label','加入比較：'+variantName(r)+'（'+r.v.rarity+'）');
     checkbox.addEventListener('change',()=>toggleComparison(r,checkbox.checked));
-    choice.append(checkbox,coloredName(r)); name.append(choice);
+    const names=create('span','','pet-overview-variant-names');
+    names.append(coloredName(r),create('small',r.v.ko,'pet-overview-ko'));
+    choice.append(checkbox,names); name.append(choice);
     const fixed=create('td','','pet-overview-fixed');
     fixed.append(statsPills(r));
     tr.append(name,fixed);
-    if(showSkills){
-      // Family header already shows the common skill. Show an individual
-      // verified override here only if its actual description differs.
-      const changed = r.skills.some(s=>{
-        const f=M.PET_SKILL_FAMILIES[r.key] || {};
-        const source=s.grade==='基礎'?f.baseEffect:s.grade==='S'?f.epicEffect:f.legendEpicEffect;
-        return compactEffect(s.effect)!==compactEffect(source);
-      });
-      if(inFamily && !changed) {
-        const td=create('td','','pet-overview-skills pet-overview-variant-skill');
-        td.append(create('span',r.v.rarity==='史詩'?'本款：S／SS':'本款：基礎／S','pet-overview-muted')); tr.append(td);
-      } else tr.append(skillCell(r.skills.filter(s=>selected.includes(s.grade))));
-    }
-    return tr;
-  }
-  function familyRow(group,selected,showSkills,opened) {
-    const tr=create('tr','','pet-overview-family-row');
-    const first=group.rows[0];
-    const name=create('th','','pet-overview-name'); name.scope='row';
-    const title=action((opened?'▾ ':'▸ ')+familyName(first),()=>{
-      expanded.set(first.key,!opened); render();
-    },'pet-overview-family-toggle');
-    title.setAttribute('aria-expanded',String(opened));
-    name.append(title);
-    const n=group.rows.filter(r=>comparison.has(rowId(r))).length;
-    if(n) name.append(create('small','已選 '+n+' 隻','pet-overview-muted'));
-    const fixed=create('td','','pet-overview-fixed');
-    fixed.append(create('strong',group.rows.length+' 款外觀'));
-    tr.append(name,fixed);
-    if(showSkills){
-      const f=M.PET_SKILL_FAMILIES[first.key] || {};
-      const skills=first.skills.map(s=>({grade:s.grade,name:s.name,effect:s.grade==='基礎'?f.baseEffect:s.grade==='S'?f.epicEffect:f.legendEpicEffect}));
-      tr.append(skillCell(skills.filter(s=>selected.includes(s.grade))));
-    }
+    if(showSkills) tr.append(skillCell(r.skills.filter(s=>selected.includes(s.grade))));
     return tr;
   }
   function renderComparison() {
@@ -271,7 +239,7 @@
     for(const r of pets){
       const th=create('th'); th.scope='col';
       th.setAttribute('aria-label',variantName(r)+'（'+r.v.rarity+'）');
-      th.append(coloredName(r));headRow.append(th);
+      th.append(coloredName(r),create('small',r.v.ko,'pet-overview-ko'));headRow.append(th);
     }
     head.append(headRow);grid.append(head);
     const body=create('tbody');
@@ -298,35 +266,20 @@
     const selected = grades.filter((_,index)=>toggles[index].checked);
     const showSkills = selected.length > 0;
     document.getElementById('petOverviewSkillHead').hidden = !showSkills;
+    document.getElementById('petOverviewGradeNote').hidden = !showSkills;
     table.dataset.skillColumns = String(Number(showSkills));
     const all = rows();
     const queries = [...terms,...tokenize(search.value)].map(normalize);
-    const filterKey=JSON.stringify(queries);
-    if(filterKey!==previousFilters){expanded.clear();previousFilters=filterKey;}
     const statNames = new Set(Object.keys(PET_STAT_META).map(normalize));
     const filtered = all.filter(r => {
       const haystack = normalize([familyName(r),M.displayName(r.v.zh),r.v.zh,r.v.ko,r.v.rarity,...r.stats,...r.skills.flatMap(s=>[s.name,s.effect,s.grade])].join(' '));
       const fixed = r.stats.map(normalize);
       return queries.every(q => statNames.has(q) ? fixed.includes(q) : haystack.includes(q));
     });
-    const groups = new Map();
-    for(const r of filtered){
-      if(!groups.has(r.key))groups.set(r.key,{rows:[],date:''});
-      const group=groups.get(r.key);
-      group.rows.push(r); if(r.date>group.date)group.date=r.date;
-    }
-    const list=Array.from(groups.values());
-    list.sort((a,b)=>b.date.localeCompare(a.date));
-    const autoOpen=queries.length>0;
-    const isOpen=group=>expanded.get(group.rows[0].key)??autoOpen;
-    count.textContent=list.length+' 系列 · '+filtered.length+' / '+all.length+' 款';
+    filtered.sort((a,b)=>b.date.localeCompare(a.date));
+    count.textContent=filtered.length+' / '+all.length+' 款';
     const frag=document.createDocumentFragment();
-    for(const group of list) {
-      if(group.rows.length===1){frag.append(variantRow(group.rows[0],selected,showSkills));continue;}
-      const opened=isOpen(group);
-      frag.append(familyRow(group,selected,showSkills,opened));
-      if(opened)for(const r of group.rows)frag.append(variantRow(r,selected,showSkills,true));
-    }
+    for(const r of filtered) frag.append(variantRow(r,selected,showSkills));
     if(!filtered.length){
       const tr=create('tr'),td=create('td','沒有符合的寵物。');
       td.colSpan=2+Number(showSkills);tr.append(td);frag.append(tr);
@@ -336,7 +289,7 @@
   }
   let previousOverflow = '';
   button.addEventListener('click', () => {
-    terms = []; composing = false; search.value = ''; comparing=false; expanded.clear(); renderTags(); render(); previousOverflow = document.body.style.overflow;
+    terms = []; composing = false; search.value = ''; comparing=false; toggles.forEach(toggle=>{toggle.checked=false;}); renderTags(); render(); previousOverflow = document.body.style.overflow;
     dialog.showModal(); document.body.style.overflow = 'hidden'; scroll.scrollTop=0; search.focus();
   });
   search.addEventListener('input',inputChanged);

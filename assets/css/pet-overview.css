@@ -1,6 +1,6 @@
 .pet-overview-btn{height:50px;padding:0 19px;border:1px solid #af9980;border-radius:999px;background:#faf4e9;color:#6c5041;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(107,93,74,.08)}
 .pet-overview-btn:hover{background:#eadbc6}
-.pet-overview-dialog{box-sizing:border-box;width:min(1150px,calc(100% - 24px));max-width:none;max-height:90dvh;padding:0;border:1px solid #ddc9af;border-radius:20px;background:#fffaf2;color:#594b40;box-shadow:0 20px 80px #352b2850;overflow:hidden}
+.pet-overview-dialog{box-sizing:border-box;width:min(780px,calc(100% - 20px));max-width:none;max-height:90dvh;padding:0;border:1px solid #ddc9af;border-radius:20px;background:#fffaf2;color:#594b40;box-shadow:0 20px 80px #352b2850;overflow:hidden}
 .pet-overview-dialog[open]{display:flex;flex-direction:column}
 .pet-overview-dialog::backdrop{background:#392e2a99}
 .pet-overview-header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #e8d8c4}
@@ -52,16 +52,12 @@
 .pet-overview-skill-line .pet-overview-effect{white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:760px){.pet-overview-table[data-skill-columns="1"]{min-width:760px}.pet-overview-skills{min-width:340px}}
 
-/* The family list keeps repeated mechanics in one row, and variant selection
-   remains visible across searches. Compare columns scroll inside the dialog. */
+/* Comparison remains available across searches and scrolls inside the dialog. */
 .pet-overview-dialog [hidden]{display:none!important}
 .pet-overview-action,.pet-overview-primary{border:1px solid #ddc9af;border-radius:8px;background:#fffdf8;color:inherit;padding:6px 10px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .pet-overview-primary{background:#8b6b4e;border-color:#8b6b4e;color:white;padding:8px 15px}
 .pet-overview-action:hover,.pet-overview-action:focus-visible{background:#f1e4d1}
 .pet-overview-action:disabled,.pet-overview-primary:disabled{opacity:.5;cursor:default}
-.pet-overview-family-row>th,.pet-overview-family-row>td{background:#eee2d0!important}
-.pet-overview-family-toggle{font:inherit;font-weight:800;color:inherit;border:0;background:none;cursor:pointer;text-align:left;padding:4px 0;white-space:normal}
-.pet-overview-family-toggle:hover{text-decoration:underline}
 .pet-overview-muted{display:block;font-size:.76rem;color:#796a5b;font-weight:400;margin-top:4px}
 .pet-overview-variant-label{display:flex;align-items:start;gap:7px;cursor:pointer}
 .pet-overview-variant-label input{width:16px;height:16px;flex:none;margin:3px 0 0;accent-color:#8b6b4e}
@@ -84,3 +80,35 @@
 .pet-overview-rarity-elite{color:#6847a5}
 .pet-overview-rarity-rare{color:#226183}
 .pet-overview-rarity-advanced{color:#286842}
+
+/* Flat compact list. Skill toggles never resize the outer dialog; on narrow
+   screens the optional skill and comparison columns scroll inside it. */
+.pet-overview-header{padding:10px 15px}
+.pet-overview-controls{padding:8px 15px;gap:8px}
+.pet-overview-scroll{padding:0 12px 10px;flex:1 1 auto}
+.pet-overview-toggle-label{font-size:.82rem;font-weight:700;color:#766655;white-space:nowrap}
+.pet-overview-toggle{padding:4px 8px}
+.pet-overview-table{width:100%;table-layout:fixed;font-size:.85rem;line-height:1.35}
+.pet-overview-table th,.pet-overview-table td{padding:5px 8px;vertical-align:middle}
+.pet-overview-table[data-skill-columns="0"]{min-width:335px}
+.pet-overview-table[data-skill-columns="0"] .pet-overview-name{width:46%;min-width:0}
+.pet-overview-table[data-skill-columns="0"] .pet-overview-fixed{width:54%;min-width:0}
+.pet-overview-table[data-skill-columns="1"]{min-width:650px}
+.pet-overview-table[data-skill-columns="1"] .pet-overview-name{width:28%;min-width:0}
+.pet-overview-table[data-skill-columns="1"] .pet-overview-fixed{width:28%;min-width:0}
+.pet-overview-table .pet-overview-skills{min-width:0}
+.pet-overview-table .pet-overview-skill-line{gap:5px;grid-template-columns:max-content minmax(0,1fr)}
+.pet-overview-table .pet-overview-skill-line .pet-overview-grade{min-width:0}
+.pet-overview-variant-row .pet-overview-name{padding-left:8px}
+.pet-overview-variant-label{align-items:center;gap:6px}
+.pet-overview-variant-label input{margin:0;flex:none}
+.pet-overview-variant-names{display:block;min-width:0;overflow-wrap:anywhere}
+.pet-overview-ko{margin:1px 0 0;font-size:.70rem;line-height:1.2;overflow-wrap:anywhere}
+.pet-overview-pills{gap:4px}
+.pet-overview-pills .pet-stat-pill{min-height:24px;padding:0 6px;font-size:.76rem}
+@media(max-width:760px){.pet-overview-dialog{width:calc(100% - 14px)}.pet-overview-header,.pet-overview-controls{padding:8px 10px}.pet-overview-scroll{padding:0 6px 8px}.pet-overview-table th,.pet-overview-table td{padding:5px 6px}.pet-overview-variant-row .pet-overview-name{padding-left:6px}.pet-overview-table[data-skill-columns="0"] .pet-overview-name{width:46%}.pet-overview-table[data-skill-columns="0"] .pet-overview-fixed{width:54%}}
+
+.pet-overview-table[data-skill-columns="0"] thead th:first-child{width:46%}
+.pet-overview-table[data-skill-columns="0"] thead th:nth-child(2){width:54%}
+.pet-overview-table[data-skill-columns="1"] thead th:first-child,.pet-overview-table[data-skill-columns="1"] thead th:nth-child(2){width:28%}
+.pet-overview-table[data-skill-columns="1"] thead th:nth-child(3){width:44%}
