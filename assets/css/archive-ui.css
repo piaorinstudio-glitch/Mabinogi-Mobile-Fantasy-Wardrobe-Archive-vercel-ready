@@ -146,3 +146,11 @@ main.wrap{padding-top:25px}
 .back-to-top:hover{background:#efe5d3}
 .back-to-top:focus-visible{outline:2px solid #715a39;outline-offset:3px}
 @media(max-width:760px){.back-to-top{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));min-width:54px;padding:8px 10px}}
+
+/* Visitor statistics are displayed on desktop only; all visitors may count. */
+.visitor-stats{position:absolute;top:0;right:116px;z-index:5;display:flex;align-items:center;gap:12px;min-height:42px;padding:0 14px;background:rgba(255,253,247,.94);border:1px solid #e4d4b9;border-radius:999px;box-shadow:0 6px 14px rgba(111,94,72,.09);color:#6d625b;font-size:13px;font-weight:600;white-space:nowrap;line-height:1.25}
+.visitor-stats[hidden]{display:none!important}
+.visitor-stats strong{color:#435f4d;font-size:15px;font-variant-numeric:tabular-nums}
+.visitor-stats-online{display:flex;align-items:center;gap:4px}
+.visitor-stats-online i{width:8px;height:8px;background:#4f9369;border-radius:50%;display:inline-block;margin-right:2px}
+@media(max-width:760px){.visitor-stats{display:none!important}}
