@@ -22,7 +22,8 @@
   const scroll = dialog?.querySelector('.pet-overview-scroll');
   const comparison = new Map();
   let comparing = false, listScroll = 0;
-  const maxCompare = 4;
+  const mobileOverview = () => window.matchMedia('(max-width:760px)').matches;
+  let maxCompare = mobileOverview() ? 2 : 4;
   // Preserve family labels for searching without grouping the visible list.
   const familyLabels = {
     cat:'貓咪',retriever:'獵犬',bear:'小熊',fox:'小狐狸',pomeranian:'博美犬',rabbit:'兔子',
@@ -87,26 +88,42 @@
     literals.push(text.slice(last));
     return {text,note,numbers,literals,key:JSON.stringify([literals,numbers.map((n,i)=>key==='retriever'&&i===0&&['點','%'].includes(n.unit)?'damage':n.unit)])};
   }
-  function mergeEffects(group) {
-    const {literals,numbers} = group[0].parts;
-    return literals.map((literal,index) => {
-      if (index === numbers.length) return literal;
-      const values = group.map(s=>{
-        const n=s.parts.numbers[index];
+  function gradeSpan(grade, value, className) {
+    const span=create('span',value,className);
+    span.dataset.grade=grade;
+    return span;
+  }
+  function appendOverviewText(el,value) {
+    const tokens=String(value).split(/(\uE000|詳細數值缺失)/g);
+    for(const token of tokens) {
+      if(!token) continue;
+      if(token===missingNumber || token==='詳細數值缺失') {
+        const marker=create('span','缺','pet-overview-missing-value');
+        marker.title='詳細數值缺失';
+        marker.setAttribute('aria-label','詳細數值缺失');
+        el.append(marker);
+      } else el.append(document.createTextNode(token));
+    }
+  }
+  function renderMergedOverviewEffect(el,group) {
+    el.replaceChildren();
+    const {literals,numbers}=group[0].parts;
+    for(let i=0;i<literals.length;i++) {
+      appendOverviewText(el,literals[i]);
+      if(i===numbers.length) break;
+      const values=group.map(s=>{
+        const n=s.parts.numbers[i];
         return n.value===missingNumber ? missingNumber : n.value+n.unit;
       });
-      return literal + (values.every(v=>v===values[0]) ? values[0] : values.join('/'));
-    }).join('');
-  }
-  function renderOverviewEffect(el,value) {
-    const tokens=String(value).split(/(\uE000|詳細數值缺失)/g);
-    el.replaceChildren();
-    for(const token of tokens){
-      if(!token) continue;
-      if(token===missingNumber || token==='詳細數值缺失'){
-        const marker=create('span','缺','pet-overview-missing-value');
-        marker.title='詳細數值缺失';marker.setAttribute('aria-label','詳細數值缺失');el.append(marker);
-      } else el.append(document.createTextNode(token));
+      if(values.length>1&&values.every(v=>v===values[0])) {
+        appendOverviewText(el,values[0]);
+      } else {
+        values.forEach((value,index)=>{
+          if(index)el.append(document.createTextNode('/'));
+          if(value===missingNumber)appendOverviewText(el,value);
+          else el.append(gradeSpan(group[index].grade,value,'pet-overview-grade-value'));
+        });
+      }
     }
   }
   function skillCell(skills) {
@@ -125,10 +142,15 @@
       const heading = create('div','','pet-overview-skill-heading');
       const labels = [...new Set(group.map(s=>petSkillNameText(s.name).replace(/\s+S{1,2}$/,'')).filter(s=>s !== '詳細數值缺失'))];
       if (labels.length) heading.append(create('strong',labels.join('/'),'pet-overview-skill'));
-      heading.append(create('span',group.map(s=>s.grade).join('/'),'pet-overview-grade'));
+      const gradeLabel=create('span','','pet-overview-grade');
+      group.forEach((s,index)=>{
+        if(index)gradeLabel.append(document.createTextNode('/'));
+        gradeLabel.append(gradeSpan(s.grade,s.grade,'pet-overview-grade-token'));
+      });
+      heading.append(gradeLabel);
       line.append(heading);
       const description = create('div','','pet-overview-effect');
-      renderOverviewEffect(description,mergeEffects(group));
+      renderMergedOverviewEffect(description,group);
       const notes = new Map();
       for (const item of group) {
         if (!item.parts.note) continue;
@@ -288,8 +310,12 @@
   }
   let previousOverflow = '';
   button.addEventListener('click', () => {
+    maxCompare = mobileOverview() ? 2 : 4;
+    while(comparison.size > maxCompare) comparison.delete([...comparison.keys()].at(-1));
     terms = []; composing = false; search.value = ''; comparing=false; skillToggle.checked=false; rarityInputs.forEach(input=>{input.checked=false;}); rarityFilter.open=false; renderTags(); render(); previousOverflow = document.body.style.overflow;
-    dialog.showModal(); document.body.style.overflow = 'hidden'; scroll.scrollTop=0; search.focus();
+    dialog.showModal(); document.body.style.overflow = 'hidden'; scroll.scrollTop=0; scroll.scrollLeft=0;
+    if(mobileOverview()) { search.placeholder='搜尋名稱、能力或技能'; document.getElementById('petOverviewClose').focus({preventScroll:true}); }
+    else { search.placeholder='搜尋名稱、能力或技能（空白/Enter 新增條件）'; search.focus(); }
   });
   search.addEventListener('input',inputChanged);
   search.addEventListener('compositionstart',()=>{composing = true;});
@@ -303,7 +329,16 @@
       terms.pop(); renderTags(); render();
     }
   });
-  skillToggle.addEventListener('change',render);
+  skillToggle.addEventListener('change',()=>{
+    if(!mobileOverview()){render();return;}
+    const top=scroll.getBoundingClientRect().top+(table.tHead?.getBoundingClientRect().height||0);
+    const rowsBefore=[...tbody.rows];
+    const position=rowsBefore.findIndex(row=>row.getBoundingClientRect().bottom>top);
+    const delta=position<0?0:rowsBefore[position].getBoundingClientRect().top-top;
+    render();
+    const next=tbody.rows[position];
+    if(next) scroll.scrollTop+=next.getBoundingClientRect().top-top-delta;
+  });
   rarityInputs.forEach(input=>input.addEventListener('change',render));
   compareButton.addEventListener('click',()=>{
     if(comparing){comparing=false;render();scroll.scrollTop=listScroll;}
@@ -315,4 +350,3 @@
   dialog.addEventListener('click',e=>{if(!rarityFilter.contains(e.target)) rarityFilter.open=false; if(e.target===dialog) dialog.close();});
   dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;button.focus();});
 })();
-
