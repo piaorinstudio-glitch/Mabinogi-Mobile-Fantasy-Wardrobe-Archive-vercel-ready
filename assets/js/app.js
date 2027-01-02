@@ -319,20 +319,6 @@ function render(){
 let viewerItems=[],viewerIndex=0,viewerMode='regular',viewerTrigger=null,touchStartX=0,touchStartY=0;
 function showViewerItem(){
   const item=viewerItems[viewerIndex];if(!item)return;
-  const record=DATA.find(record=>record.id===item.element.dataset.itemId);
-  const metadata=$('#viewerTwInfo');
-  const released=record&&(record.server==='TW'||record.twReleased===true||TW_RELEASED_IDS.has(record.id));
-  const date=released&&(record.twDate||(record.server==='TW'?record.date:''));
-  const link=released&&(record.twNotice||(record.server==='TW'?record.notice:''));
-  metadata.hidden=!date&&!link;
-  metadata.replaceChildren();
-  if(date) metadata.append('台服上架 '+formatKrDate(date));
-  if(link&&/^https:\/\/(?:tw\.nexon\.com|forum\.nexon\.com)\//.test(link)){
-    const source=document.createElement('a');
-    source.href=link;source.target='_blank';source.rel='noopener noreferrer';source.textContent='台服公告';
-    metadata.append(source);
-  }
-  if(!metadata.childNodes.length)metadata.hidden=true;
   const hasModes=Boolean(item.regular&&item.hooded);
   $('#viewerImg').src=hasModes?(item[viewerMode]||item.src):item.src;
   $('#viewerImg').alt=item.alt+(hasModes?(viewerMode==='hooded'?' 長袍版':' 一般版'):'');
