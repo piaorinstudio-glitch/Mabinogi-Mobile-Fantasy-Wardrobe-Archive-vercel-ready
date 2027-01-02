@@ -258,8 +258,9 @@
 
 
 /* V7: skill grade labels and grade-specific numbers share the original grade palette. */
-.pet-overview-grade-token,.pet-overview-grade-value{font-weight:750}
-.pet-overview-grade-token[data-grade="基礎"],.pet-overview-grade-value[data-grade="基礎"]{color:#6847a5}
+.pet-overview-grade-token,.pet-overview-grade-value[data-grade="S"],.pet-overview-grade-value[data-grade="SS"]{font-weight:750}
+.pet-overview-grade-token[data-grade="基礎"]{color:#6847a5}
+.pet-overview-grade-value[data-grade="基礎"]{color:inherit;font-weight:inherit}
 .pet-overview-grade-token[data-grade="S"],.pet-overview-grade-value[data-grade="S"]{color:#a03760}
 .pet-overview-grade-token[data-grade="SS"],.pet-overview-grade-value[data-grade="SS"]{color:#88621a}
 .pet-overview-missing-value{color:#b42338!important;font-weight:800}
