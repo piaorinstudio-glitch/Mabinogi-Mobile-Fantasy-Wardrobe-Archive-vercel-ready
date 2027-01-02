@@ -6,9 +6,7 @@ document.getElementById("mobileSources")?.addEventListener("click",()=>document.
   const toolbar=trigger.closest('.toolbar-shell');
   const value=document.getElementById('mobileCategoryValue');
   const media=window.matchMedia('(max-width:760px)');
-  const audit=document.getElementById('archiveAuditDate');
-  if(!toolbar||!value||!audit)return;
-  const auditParent=audit.parentElement, auditNext=audit.nextSibling;
+  if(!toolbar||!value)return;
   function updateCategory(){
     const active=nav.querySelector('.category.active');
     if(active) value.textContent=active.querySelector('.cat-zh')?.textContent.trim() || active.textContent.trim();
@@ -32,8 +30,6 @@ document.getElementById("mobileSources")?.addEventListener("click",()=>document.
   });
   function applyLayout(){
     setOpen(false);
-    if(media.matches)document.getElementById('archiveTools').append(audit);
-    else auditParent.insertBefore(audit,auditNext);
     updateCategory();
   }
   if(media.addEventListener)media.addEventListener('change',applyLayout);
